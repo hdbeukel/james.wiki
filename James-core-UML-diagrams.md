@@ -15,10 +15,10 @@ The `NeighbourhoodSearch` is a frequently used search type which starts with an 
 
 Every search can have one or more stop criteria that terminate the search when a certain condition is met (e.g. maximum runtime), if the search did not come to its natural end before that time. Many neighbourhood searches never come to a natural end, so they fully rely on stop criteria for termination. Finally, a search may have several listeners which are informed when certain events occur, e.g. when the search is started/stopped, or whenever a new best solution has been found.
 
-Class diagrams
+Packages
 ---
 
-The core module is subdivided in several packages with different responsibilities, as a distinction is made between components related to problem specification and those related to search. The key components of the problems package are shown in the diagram below, including the general `Problem` interface, the implementing `ProblemWithData` abstraction, and interfaces of the objectives and constraints used in this abstract setting. The `DataType` is not confined in any way, as it is very problem specific, therefore any object can be used to model the data, as long as corresponding objectives and constraints are implemented.
+The core module is subdivided in several packages with different responsibilities, as for example a distinction is made between components related to problem specification and those related to search. The key components of the problems package are shown in the diagram below, including the general `Problem` interface, the implementing `ProblemWithData` abstraction, and interfaces of the objectives and constraints used in this abstract setting. The `DataType` is not confined in any way, as it is very problem specific, therefore any object can be used to model the data, as long as corresponding objectives and constraints are implemented.
 
 [[images/uml/core/problems.png]]
 
