@@ -55,8 +55,6 @@ Subset neighbourhoods generate moves that modify the set of selected IDs by addi
 
 [[images/uml/core/algo-neigh-detailed.png]]
 
-
-
 [[images/uml/core/search-detailed.png]]
 
 
