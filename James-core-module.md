@@ -47,7 +47,7 @@ Subset problems are modelled at an abstract level by assuming that the entities 
 
 [[images/uml/core/problems-detailed.png]]
 
-Subset neighbourhoods generate moves that modify the set of selected IDs by adding, deleting or swapping some IDs, which creates a neighbouring subset solution. The basic neighbourhoods provided in the core module always add and/or remove a single ID only to/from the set of selected IDs:
+Subset neighbourhoods generate moves that modify the set of selected IDs by adding, deleting or swapping some IDs, which creates a neighbouring subset solution. The basic neighbourhoods provided in the core module always add and/or remove a single ID only:
 
  - **...**
 
