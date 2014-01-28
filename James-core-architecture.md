@@ -33,3 +33,7 @@ The main search related components are displayed in the diagram below. It shows 
 [[images/uml/core/search.png]]
 
 The search package also contains two abstract neighbourhood searches: `AbstractFixedNeighbourhoodSearch` and `AbstractVariableNeighbourhoodSearch`. The former provides an abstraction of neighbourhood searches with a fixed neighbourhood, e.g. basic local search or steepest descent, while the latter models a neighbourhood search with multiple neighbourhoods, such as one of the many variants of variable neighbourhood search or variable neighbourhood descent.
+
+Neighbourhoods are implemented as shown in the diagram below. They are capable of generating a random move or a list of all possible moves that modify a given solution into a similar, neighbouring solution. A move can be applied to the solution to transform it into the corresponding neighbour, and can be undone to go back to the current solution.
+
+[[images/uml/core/neigh.png]]
