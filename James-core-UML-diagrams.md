@@ -1,4 +1,4 @@
-This page contains several UML diagrams which provide details about the architecture of the James core module. Some explanation is given as well.
+This page contains several UML diagrams visualizing the architecture of the James core module. Some explanation is given as well.
 
 Overview
 ---
