@@ -4,8 +4,7 @@ Developer documentation is posted here, in addition to the user documentation fo
 
 Architecture
 ---
-
-Some UML diagrams visualizing the architecture of the James framework can be found here:
+UML diagrams visualizing the architecture of the James framework can be found here, together with some explanation:
 
  - [James core module](James-core-architecture)
  - [James extensions module](James-extensions-architecture)
