@@ -1,4 +1,4 @@
-Some UML diagrams of components in the James extensions module are provided here.
+Some UML diagrams of components in the James extensions module are presented here.
 
 Advanced problem specification
 ---
