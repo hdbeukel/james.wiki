@@ -31,3 +31,5 @@ When using `ProblemWithData`, solutions are evaluated by combining the objective
 The main search related components are displayed in the diagram below. It shows the interface of a general `Search` and the `NeighbourhoodSearch` subtype, as well as a `SearchListener` and a `StopCriterion`. A search listener can listen to any type of search, while a stop criterion might be suited for a specific search type only. For example, a stop criterion that limits the number of iterations of a neighbourhood search can not be applied to a general search. Therefore, it can be verified whether a specific stop criterion is compatible with a given search.
 
 [[images/uml/core/search.png]]
+
+The search package also contains two abstract neighbourhood searches: `AbstractFixedNeighbourhoodSearch` and `AbstractVariableNeighbourhoodSearch`. The former provides an abstraction of neighbourhood searches with a fixed neighbourhood, e.g. basic local search or steepest descent, while the latter models a neighbourhood search with multiple neighbourhoods, such as one of the many variants of variable neighbourhood search or variable neighbourhood descent.
