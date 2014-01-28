@@ -43,7 +43,7 @@ Detailed class diagrams
 
 The UML diagrams below provide more details about the architecture of the core module, including specific components for subset selection problems, specific searches, stop criteria, etc.
 
-Subset problems are modelled at an abstract level by assuming that the entities from which a subset is to be selected are each uniquely identified by an integer ID. The problem then comes down to selecting a subset of IDs, where the subset data provides the connection between these IDs and the underlying entities, which is used for evaluation and validation of subset solutions. Subset neighbourhoods modify the set of selected IDs by adding, deleting or swapping some IDs which creates a neighbouring subset solution.
+Subset problems are modelled at an abstract level by assuming that the entities from which a subset is to be selected are each uniquely identified by an integer ID. The problem then comes down to selecting a subset of IDs, where the subset data provides the connection between these IDs and the underlying entities. This data is then used by the objective and constraints to evaluate a given subset solution. Subset neighbourhoods modify the set of selected IDs by adding, deleting or swapping some IDs which creates a neighbouring subset solution.
 
 [[images/uml/core/problems-detailed.png]]
 [[images/uml/core/search-detailed.png]]
