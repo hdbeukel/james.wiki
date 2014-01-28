@@ -28,4 +28,6 @@ When using `ProblemWithData`, solutions are evaluated by combining the objective
 
  - **Penalizing constraints** assign a penalty to the objective score, which is usually designed to reflect the severeness of the violation. Solutions which are closer to satisfaction will then be favoured over solutions which violate the constraints more severely. No penalty is assigned to solutions satisfying the constraint.
 
+The main search related components are displayed in the diagram below. It shows the interface of a general `Search` and the `NeighbourhoodSearch` subtype, as well as a `SearchListener` and a `StopCriterion`. A search listener can listen to any type of search, while a stop criterion might be suited for a specific search type only. For example, a stop criterion that limits the number of iterations of a neighbourhood search can not be applied to a general search.
 
+[[images/uml/core/search.png]]
