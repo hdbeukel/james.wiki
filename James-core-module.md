@@ -49,7 +49,7 @@ Subset problems are modelled at an abstract level by assuming that the entities 
 
 Subset neighbourhoods generate moves that modify the set of selected IDs by adding, deleting or swapping some IDs, which creates a neighbouring subset solution. The basic neighbourhoods provided in the core module always add and/or remove a single ID only:
 
- - The **SingleSwapNeighbourhood** generates moves that remove an ID from the set of selected IDs and replace it with an other ID. This operation is referred to as a swap. Using this neighbourhood, subset solutions will always retain the same size.
+ - The **SingleSwapNeighbourhood** generates moves that remove an ID from the set of selected IDs and replace it with an other ID. This operation is referred to as a swap. Using this neighbourhood, subset solutions will always remain of the same size.
 
  - The **SinglePerturbationNeighbourhood** is a larger neighbourhood that adds and/or deletes an ID to/from the selection. This neighbourhood contains the single swap neighbourhood but is also suited for variable size subset selection.
 
