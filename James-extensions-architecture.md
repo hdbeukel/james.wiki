@@ -10,6 +10,6 @@ The extensions contain a `WeightedMultiObjective` which evaluates solutions by c
 Advanced subset neighbourhoods
 ---
 
-Several advanced subset neighbourhoods are provided in the extensions, which generate moves that add and/or delete multiple IDs from the set of selected IDs, whereas the basic moves from the core module always add and/or delete a single ID only.
+Several advanced subset neighbourhoods are provided in the extensions, which generate moves that add and/or delete multiple IDs from the set of selected IDs, whereas the basic moves from the core module always add and/or delete a single ID only. These larger neighbourhoods might aid in escaping from local optima, but also have a disadvantage (depending on the specific search): they increase the complexity of finding the best move, if applicable, and may decrease the probability of finding an improvement when a random move is applied.
 
 [[images/uml/ext/algo-neigh-detailed.png]]
