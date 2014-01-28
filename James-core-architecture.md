@@ -24,8 +24,8 @@ The core module is subdivided in several packages with different responsibilitie
 
 When using `ProblemWithData`, solutions are evaluated by combining the objective and constraints (if any), based on the underlying data. More precisely, when evaluating a solution, the data is used to calculate the objective score and to check the constraints, and the results are combined into an aggregated evaluation. The exact result depends on the type of constraints that were added:
 
- - *Dominating constraints* dominate the entire evaluation, in the sense that for any solution that violates such constraint, the objective is ignored and the worst possible evaluation is returned.
+ - **Dominating constraints** dominate the entire evaluation, in the sense that for any solution that violates such constraint, the objective is ignored and the worst possible evaluation is returned.
 
- - *Penalizing constraints* assign a penalty to the objective score, which is usually designed to reflect the severeness of the violation. Solutions which are closer to satisfaction will then be favoured over solutions which violate the constraints more severely. No penalty is assigned to solutions satisfying the constraint.
+ - **Penalizing constraints** assign a penalty to the objective score, which is usually designed to reflect the severeness of the violation. Solutions which are closer to satisfaction will then be favoured over solutions which violate the constraints more severely. No penalty is assigned to solutions satisfying the constraint.
 
 
