@@ -37,3 +37,15 @@ The search package also contains two abstract neighbourhood searches: `AbstractF
 Neighbourhoods are implemented as shown in the diagram below. They are capable of generating a random move or a list of all possible moves that modify a given solution into a similar, neighbouring solution. A move can be applied to the solution to transform it into the corresponding neighbour, and can be undone to go back to the current solution.
 
 [[images/uml/core/neigh.png]]
+
+Detailed class diagrams
+---
+
+The UML diagrams below provide more details about the architecture of the core module, including specific components for subset selection problems, specific searches, stop criteria, etc. Subset problems are modelled at an abstract level by assuming that the entities from which a subset is to be selected are each uniquely identified by an integer ID. The subset data then connects these IDs to the underlying entities, and is used for evaluation and validation of subset solutions.
+
+[[images/uml/core/problems-detailed.png]]
+[[images/uml/core/search-detailed.png]]
+[[images/uml/core/algo-neigh-detailed.png]]
+
+
+
