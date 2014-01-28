@@ -8,3 +8,4 @@ Architecture
 Some UML diagrams visualizing the architecture of the James framework can be found here:
 
  - [James core module](James-core-architecture)
+ - [James extensions module](James-extensions-architecture)
