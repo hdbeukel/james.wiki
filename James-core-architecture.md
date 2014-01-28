@@ -22,7 +22,7 @@ The core module is subdivided in several packages with different responsibilitie
 
 [[images/uml/core/problems.png]]
 
-
+When using `ProblemWithData`, solutions are evaluated by combining the objective and constraints (if any) based on the underlying data.
 
 
 
