@@ -1,0 +1,8 @@
+Some UML diagrams of components in the James extensions module are provided here.
+
+Advanced problem specification
+---
+
+The extensions contain a `WeightedMultiObjective` which evaluates solutions by computing a weighted sum of evaluations of a number of other objectives. This allows to simultaneously optimize multiple objectives, where the weight of each objective corresponds to its importance.
+
+[[images/uml/ext/problems-detailed.png]]
