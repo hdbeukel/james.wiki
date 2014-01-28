@@ -7,7 +7,7 @@ The diagram below presents an overview of the crucial components of the core mod
 
 [[images/uml/core/overview.png]]
 
-The `Search` is the controlling unit with the task of solving a given `Problem`. Both have a single parameter `SolutionType` which indicates the precise solution type corresponding to the problem, and the search constructs a solution of this type.
+The `Search` is the controlling unit with the task of solving a given `Problem`. Both the search and the problem have a single parameter `SolutionType` which indicates the precise solution type corresponding to the problem, and the search constructs a solution of this type.
 
 A useful abstraction is provided by `ProblemWithData`, which separates the problem from its underlying data (of type `DataType`) and uses a combination of an objective and constraints to evaluate solutions, based on this data. This allows for more flexibility and reuse, for example when exploring different combinations of objectives and constraints using the same underlying data.
 
