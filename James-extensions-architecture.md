@@ -6,3 +6,10 @@ Advanced problem specification
 The extensions contain a `WeightedMultiObjective` which evaluates solutions by computing a weighted sum of a number of other objectives. This allows for simultaneous optimization of multiple objectives, where the weight of each objective corresponds to its importance.
 
 [[images/uml/ext/problems-detailed.png]]
+
+Advanced subset neighbourhoods
+---
+
+Several advanced subset neighbourhoods are provided in the extensions.
+
+[[images/uml/ext/algo-neigh-detailed.png]]
