@@ -1,4 +1,4 @@
-Welcome to the james wiki!
+Welcome to the James wiki!
 
 Developer documentation is posted here, in addition to the user documentation found at www.jamesframework.org.
 
