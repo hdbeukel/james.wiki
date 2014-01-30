@@ -20,19 +20,19 @@ Packages
 
 The core module is subdivided in several packages with different responsibilities, for example a distinction is made between components related to problem specification and those related to search. The key components of the problems package are shown in the diagram below: the general `Problem` interface, the abstract `ProblemWithData` and interfaces of objectives and constraints. The `DataType` is not confined in any way, as it is very problem specific; therefore any object can be used to model the data, in combination with objectives and constraints that handle this type of data.
 
-[[images/uml/core/problems.png]]
-
 When using `ProblemWithData`, solutions are evaluated by combining the objective and constraints (if any), based on the underlying data. More precisely, when evaluating a solution, the data is used to calculate the objective score and to check the constraints, and the results are combined into an aggregated evaluation. The exact result depends on the type of constraints that were added:
 
  - **Dominating constraints** dominate the entire evaluation, in the sense that for any solution that violates such constraint, the objective is ignored and the worst possible evaluation is returned.
 
  - **Penalizing constraints** assign a penalty to the objective score, which is usually designed to reflect the severeness of the violation. Solutions which are closer to satisfaction will then be favoured over solutions which violate the constraints more severely. No penalty is assigned to solutions satisfying the constraint.
 
-The main search related components are displayed in the diagram below. It shows the interface of a general `Search` and the `NeighbourhoodSearch` subtype, as well as a `SearchListener` and a `StopCriterion`. A search listener can listen to any type of search, while a stop criterion might be suited for a specific search type only. For example, a stop criterion that limits the number of iterations of a neighbourhood search can not be applied to a general search. Therefore, it can be verified whether a specific stop criterion is compatible with a given search.
+[[images/uml/core/problems.png]]
+
+The main search related components are displayed in the diagram below. It shows the interface of a general `Search` and the `NeighbourhoodSearch` subtype, as well as a `SearchListener`, which is informed by the search when certain events occur, and a `StopCriterion`, which may decide to terminate the search when a certain condition is met. A search listener can listen to any type of search, while a stop criterion might be suited for a specific search type only. For example, a stop criterion that limits the number of iterations of a neighbourhood search can not be applied to a general search. Therefore, it can be verified whether a specific stop criterion is compatible with a given search.
+
+Two neighbourhood search subtypes are also defined: `AbstractFixedNeighbourhoodSearch` and `AbstractVariableNeighbourhoodSearch`. The former provides an abstraction of neighbourhood searches with a fixed neighbourhood, e.g. basic local search or steepest descent, while the latter models a neighbourhood search with multiple neighbourhoods, such as one of the many variants of variable neighbourhood search or variable neighbourhood descent.
 
 [[images/uml/core/search.png]]
-
-The search package also contains two abstract neighbourhood searches: `AbstractFixedNeighbourhoodSearch` and `AbstractVariableNeighbourhoodSearch`. The former provides an abstraction of neighbourhood searches with a fixed neighbourhood, e.g. basic local search or steepest descent, while the latter models a neighbourhood search with multiple neighbourhoods, such as one of the many variants of variable neighbourhood search or variable neighbourhood descent.
 
 Neighbourhoods are implemented as shown in the diagram below. They are capable of generating a random move or a list of all possible moves that modify a given solution into a similar, neighbouring solution. A move can be applied to the solution to transform it into the corresponding neighbour, and can be undone to go back to the current solution.
 
@@ -55,8 +55,25 @@ Subset neighbourhoods generate moves that modify the set of selected IDs by addi
 
 [[images/uml/core/neigh-detailed.png]]
 
+A wide range of algorithms are provided in the core, among which many neighbourhood searches. A brief overview is given here:
+
+ - **Neighbourhood searches**:
+   - [TODO]
+
+ - **Other searches**:
+   - [TODO]
+
 [[images/uml/core/algo-detailed.png]]
 
-[[images/uml/core/search-detailed.png]]
+Finally, the diagram below shows some more details of the abstract search components. It contains two abstract classes `AbstractSearch` and `AbstractNeighbourhoodSearch`, which implement shared functionality of general searches and neighbourhood searches, respectively. The diagram also shows several specific stop criteria, including
 
+ - maximum runtime
+ - maximum number of steps
+ - minimum delta (improvement in evaluation of current best solution over previous best solution)
+ - maximum steps between improvements
+ - maximum time between improvements
+
+The first criterion is general and can be applied to any search, while the latter four are only applicable to neighbourhood searches. Finally, a `SearchStatus` is introduced which is related to the lifecycle of a search.
+
+[[images/uml/core/search-detailed.png]]
 
