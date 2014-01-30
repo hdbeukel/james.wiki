@@ -53,7 +53,9 @@ Subset neighbourhoods generate moves that modify the set of selected IDs by addi
 
  - The **SinglePerturbationNeighbourhood** is a larger neighbourhood that adds and/or deletes an ID to/from the selection. This neighbourhood contains the single swap neighbourhood but is also suited for variable size subset selection.
 
-[[images/uml/core/algo-neigh-detailed.png]]
+[[images/uml/core/neigh-detailed.png]]
+
+[[images/uml/core/algo-detailed.png]]
 
 [[images/uml/core/search-detailed.png]]
 
