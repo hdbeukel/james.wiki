@@ -19,4 +19,4 @@ The following neighbourhoods are provided:
  - The **MultiPerturbationNeighbourhood** generates moves that add and/or delete a (possibly different) number of IDs to/from the set of selected IDs. Therefore, it is suited for selection of subsets with variable size. The maximum number of additions and deletions can be specified.
  - The **DisjointMultiPerturbationNeighbourhood** is again similar to the previous neighbourhood, with the single difference that neighbourhoods of different sizes are now disjoint.
 
-[[images/uml/ext/algo-neigh-detailed.png]]
+[[images/uml/ext/neigh-detailed.png]]
