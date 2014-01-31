@@ -1,3 +1,3 @@
-Detailed information about the lifecycle of a search is presented here.
+Some diagrams concerning the lifecycle of a search are presented here.
 
-*Coming soon*
+[[images/search-lifecycle/search-lifecycle-with-stop-crit.png]]
