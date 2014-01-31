@@ -55,13 +55,72 @@ Subset neighbourhoods generate moves that modify the set of selected IDs by addi
 
 [[images/uml/core/neigh-detailed.png]]
 
-A wide range of algorithms are provided in the core, among which many neighbourhood searches. A brief overview is given here:
+A wide range of algorithms are provided in the core, among which many neighbourhood searches. A brief overview is given here.
 
- - **Neighbourhood searches**:
-   - *RandomDescent* is the most basic local search algorithm that iteratively picks a random neighbour and accepts it if and only if it is better than the current solution.
+### Neighbourhood searches
 
- - **Other searches**:
-   - [TODO]
+##### Random Descent
+
+*Random Descent* is the most basic local search algorithm, which iteratively picks a random neighbour and accepts it if and only if it is better than the current solution.
+
+##### Steepest Descent
+
+*Steepest Descent* is similar to random descent, with the only difference that the best neighbour is always selected instead of a random neighbour, as long as an improvement is obtained.
+
+##### Tabu Search
+
+*Tabu Search* is based on steepest descent but does not require that an improvement is made in every step, so that the best neighbour of the current solution is always accepted. This may allow the search to escape from local maxima. To avoid revisiting the same solutions over and over again (i.e. traversing cycles in the solution space) the neighbourhood and/or objective function are modified based on a tabu memory.
+
+This memory keeps track of recently visited solutions, presence of specific attributes in these solutions, the frequency of occurrence of these attributes and/or recently/frequently applied moves. Based on this memory -- either *short-term*, *long-term* or a combination of both -- specific solutions are removed from the neighbourhood, or are penalized in terms of their evaluation, to favour unvisited regions which may contain new improvements.
+
+##### Metropolis Search
+
+*Metropolis Search* is an extension of random descent, where a neighbour that does not contain an improvement may still be accepted. The probability to accept such neighbour is proportional to the difference of its evaluation compared to that of the current solution and the *temperature* of the search. A high temperature allows a lot of freedom to escape from local optima, while lower temperatures ease convergence towards such local or global optimum.
+
+The basic *Metropolis Search* implementation in James has a fixed temperature. It may therefore not be very useful on its own, but it is for example used by the more advanced *Parallel Tempering* algorithm discussed below.
+
+##### Parallel Tempering
+
+*Parallel Tempering* (also referred to as *Replica Exchange Monte Carlo* or *REMC*) is an advanced algorithm that combines several Metropolis searches with different temperatures. Each of these subsearches repeatedly apply a series of moves on a separate solution, where the global best solution is tracked by the main search.
+
+Between consecutive runs of the Metropolis subsearches, solutions may be swapped between them, to push the most promising solutions towards the searches with the lowest temperatures, for the sake of convergence. On the other hand, *bad* solutions are shifted to *hot* replicas, where they can be freely modified in an attempt to improve them.
+
+##### Variable Neighbourhood Descent (VND)
+
+*Variable Neighbourhood Descent* is an extension of steepest descent which uses a combination of multiple neighbourhoods N1, ..., Nk. Switching neighbourhoods may allow to escape from local optima. First, a steepest descent is performed using neighbourhood N1. When this neighbourhood does no longer contain an improvement, the other neighbourhoods are explored. If this leads to an improvement, the steepest descent is continued using neighbourhood N1, starting from the improved solution, else, the search terminates.
+
+##### Variable Neighbourhood Search (VNS)
+
+*Variable Neighbourhood Search* is based on *Variable Neighbourhood Descent* but introduces an additional *shaking* operation. VNS iteratively applies VND until it stops in a local optimum from which none of the neighbourhoods yields an improvement. Then, the shaking step is applied which picks a random neighbour, from which the next run of VND is started.
+
+Initially, neighbourhood N1 is used for shaking, but when the last run of VND did not find a global improvement, it is replaced by neighbourhood N2, and so on. If the last VND run did find a new best solution, the shaking neighbourhood is reset to N1. The search stops when the last neighbourhood Nk has been applied for shaking, but the subsequent VND run did not find any improvement.
+
+##### Reduced Variable Neighbourhood Search (RVNS)
+
+*Reduced Variable Neighbourhood Search* is a VNS approach based on random descent. It iteratively selects a random neighbour using the current neighbourhood Ni (initially starting with N1). If this neighbour is no improvement over the current solution, a new neighbour is sampled using the next neighbourhood; else, the neighbour is accepted and the neighbourhood is reset to N1.
+
+When a neighbour was picked using the last neighbourhood Nk, without yielding an improvement, the search may either terminate, or may continue sampling neighbours using Nk in an attempt to still find an improvement. This behaviour can be configured by the user.
+
+### Other searches
+
+##### Exhaustive Search
+
+*Exhaustive Search* simply traverses the entire solution space, evaluating every possible solution and selecting the best one. This algorithm *__guarantees__* to find the best solution, but soon becomes infeasible for realistic problems of realistic size. However, it may be useful for problems with a reasonably small solution space.
+
+Traversing the entire solution space is of course very problem specific, so the exhaustive search algorithm uses a custom solution iterator for this purpose. To apply exhaustive search, such solution iterator must be provided for the considered problem.
+
+##### LR Subset Search
+
+*LR Subset Search* is a specific metaheuristic for subset selection. It has two parameters L ≥ 0 and R ≥ 0, with L ≠ R, and its precise execution depends on whether L > R or R > L:
+ 
+ - L > R: the search starts with an empty selection and iteratively performs the best L additions followed by the best R removals. The subset size will *increase* while the search progresses.
+ - R > L: all items are initially selected and the search iteratively performs the best R removals followed by the best L additions. The subset size will *decrease* while the search progresses.
+ 
+When small subsets are desired, it is advised to set L > R to avoid long runtimes, while setting R > L is most suited for sampling large subsets.
+
+##### Basic Parallel Search
+
+The *Basic Parallel Search* algorithm simply runs a (possibly heterogeneous) collection of other searches in parallel and keeps track of the global best solution found by any subsearch. It provides an easy way to create a hybrid parallel search.
 
 [[images/uml/core/algo-detailed.png]]
 
