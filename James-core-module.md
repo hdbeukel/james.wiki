@@ -58,7 +58,7 @@ Subset neighbourhoods generate moves that modify the set of selected IDs by addi
 A wide range of algorithms are provided in the core, among which many neighbourhood searches. A brief overview is given here:
 
  - **Neighbourhood searches**:
-   - [TODO]
+   - *RandomDescent* is the most basic local search algorithm that iteratively picks a random neighbour and accepts it if and only if it is better than the current solution.
 
  - **Other searches**:
    - [TODO]
