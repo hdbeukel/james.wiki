@@ -19,6 +19,8 @@ Note that `start()` does not have a return type (void). When the search run is c
 
 An idle search may be restarted. The search state is retained across subsequent runs, including the best solution found so far, and the current solution in case of a neighbourhood search. State elements of specific searches are also retained, e.g. the current neighbourhood in variable neighbourhood search, the tabu memory in tabu search, the already explored part of the search space in exhaustive search, etc.
 
+If desired, the search state may be reset by calling `resetState()`. Then, the next run will behave as if it were the first run. This method should be appropriately extended for every specific search so that the entire search state is indeed reset.
+
 On the other hand, the following metadata applies to the current run only:
  - current runtime
  - current number of steps
@@ -26,7 +28,5 @@ On the other hand, the following metadata applies to the current run only:
  - minimum delta
  - number of accepted/rejected moves
 Therefore, stop criteria relying on this metadata operate on a per-run basis.
-
-If desired, the search state may be reset by calling `resetState()`. Then, the next run will behave as if it were the first run. This method should be appropriately extended for every specific search so that the entire search state is indeed reset.
 
 [[images/search-lifecycle/search-lifecycle-with-stop-crit.png]]
