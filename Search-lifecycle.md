@@ -22,11 +22,13 @@ An idle search may be restarted. The search state is retained across subsequent 
 If desired, the search state may be reset by calling `resetState()`. Then, the next run will behave as if it were the first run. This method should be appropriately extended for every specific search so that the entire search state is indeed reset.
 
 On the other hand, the following metadata applies to the current run only:
+
  - current runtime
  - current number of steps
  - time/steps since last improvement
  - minimum delta
  - number of accepted/rejected moves
+
 Therefore, stop criteria relying on this metadata operate on a per-run basis.
 
 
