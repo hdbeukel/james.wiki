@@ -31,5 +31,22 @@ On the other hand, the following metadata applies to the current run only:
 
 Therefore, stop criteria relying on this metadata operate on a per-run basis.
 
-
 [[images/search-lifecycle/search-lifecycle-with-stop-crit.png]]
+
+Search coming to its natural end
+---
+
+It is possible that a search comes to its natural end instead of being requested to stop by a stop criterion, for example when exhaustive search has explored the entire solution space, when no more improvement is found by a steepest descent search, or if all neighbours have been declared tabu in tabu search.
+
+In such case, the search calls `stop()` internally, which has exactly the same effect as if `stop()` were called by the stop criterion checker. The status first goes to `TERMINATING` and then `IDLE`, after finalization.
+
+The diagram below demonstrates this scenario, where the stop criteria have been omitted.
+
+[[images/search-lifecycle/search-lifecycle-with-natural-end.png]]
+
+
+
+
+
+
+
