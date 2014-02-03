@@ -29,4 +29,5 @@ On the other hand, the following metadata applies to the current run only:
  - number of accepted/rejected moves
 Therefore, stop criteria relying on this metadata operate on a per-run basis.
 
+
 [[images/search-lifecycle/search-lifecycle-with-stop-crit.png]]
