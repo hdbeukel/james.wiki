@@ -129,9 +129,9 @@ Finally, the diagram below shows some more details of the abstract search compon
  - maximum runtime
  - maximum number of steps
  - minimum delta (improvement in evaluation of current best solution over previous best solution)
- - maximum steps between improvements
- - maximum time between improvements
+ - maximum steps since last improvement
+ - maximum time since last improvement
 
-The first criterion is general and can be applied to any search, while the latter four are only applicable to neighbourhood searches. Every search has an internal `StopCriterionChecker` which is responsible for periodically checking the stop criteria while the search is running, requesting the search to stop as soon as one of the stop criteria is satisfied. Finally, a `SearchStatus` is introduced which is related to the [lifecycle](Search-lifecycle) of a search.
+The first criterion is general and can be applied to any search, while the latter four are only applicable to neighbourhood searches. Note that the metadata used for these stop criteria applies to the current run only, in case the search has been (re)started several times. Every search has an internal `StopCriterionChecker` which is responsible for periodically checking the stop criteria while the search is running, requesting the search to stop as soon as one of the stop criteria is satisfied. Finally, a `SearchStatus` is introduced which is related to the [lifecycle](Search-lifecycle) of a search.
 
 [[images/uml/core/search-detailed.png]]
