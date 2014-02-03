@@ -5,7 +5,7 @@ Search terminated by stop criterion
 
 The sequence diagram below shows how a search is started and subsequently terminated by a stop criterion while it is running.
 
-When the search is created, it has status `IDLE` and creates its personal stop criterion checker, which holds a reference to the search. Any stop criteria added to the search are passed to this checker, after verifying whether the stop criterion is compatible with the specific search type.
+When the search is created, it has status `IDLE` and creates its personal stop criterion checker, which holds a reference to the search. Any stop criteria added to the search are passed to this checker, after verifying whether the stop criterion is compatible with the specific search type; if not, an exception is thrown.
 
 Calling `start()` starts a search run. First, the search executes an internal procedure `searchStarted()` which takes care of initialization and checks any requirements, for example whether the search has been configured in a valid way. This check may throw an exception. After initialization, the search instructs the stop criterion checker to start checking in the background (checker runs in a separate thread). Then, the search status changes to `RUNNING` and an internal call is made to the abstract method `runSearch()` which will run the actual search procedure until the search is stopped.
 
