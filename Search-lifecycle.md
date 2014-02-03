@@ -42,7 +42,7 @@ In such case, the search calls `stop()` internally, which has exactly the same e
 
 The diagram below demonstrates this scenario, where the stop criteria have been omitted.
 
-[[images/search-lifecycle/search-lifecycle-with-natural-end.png]]
+[[images/search-lifecycle/search-lifecycle-natural-end.png]]
 
 
 
