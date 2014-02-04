@@ -14,4 +14,4 @@ Some explanation is provided with the diagrams.
 Search lifecycle
 ---
 
-A detailed description of the lifecycle of a search can be found [here](Search-lifecycle). It explains the different search statuses and what happens when a transition is made from one status to an other.
+A detailed description of the lifecycle of a search can be found [here](Search-lifecycle). It explains the different search statuses and how transitions are made between them.
