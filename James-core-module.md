@@ -51,7 +51,7 @@ Subset neighbourhoods generate moves that modify the set of selected IDs by addi
 
  - The **SingleSwapNeighbourhood** generates moves that remove an ID from the set of selected IDs and replace it with an other ID. This operation is referred to as a swap. Using this neighbourhood, subset solutions will always remain of the same size.
 
- - The **SinglePerturbationNeighbourhood** is a larger neighbourhood that adds and/or deletes an ID to/from the selection. This neighbourhood contains the single swap neighbourhood but is also suited for variable size subset selection.
+ - The **SinglePerturbationNeighbourhood** is a larger neighbourhood that adds and/or deletes an ID to/from the selection. This neighbourhood contains the single swap neighbourhood but is also suited for variable size subset selection. A minimum and maximum desired subset size can be specified, and the neighbourhood will never generate moves that violate these bounds.
 
 [[images/uml/core/neigh-detailed.png]]
 
