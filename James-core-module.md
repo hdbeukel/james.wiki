@@ -20,11 +20,11 @@ Packages
 
 The core module is subdivided in several packages with different responsibilities, for example a distinction is made between components related to problem specification and those related to search. The key components of the problems package are shown in the diagram below: the general `Problem` interface, the abstract `ProblemWithData` and interfaces of objectives and constraints. The `DataType` is not confined in any way, as it is very problem specific; therefore any object can be used to model the data, in combination with objectives and constraints that handle this type of data.
 
-When using `ProblemWithData`, solutions are evaluated by combining the objective and constraints (if any), based on the underlying data. More precisely, when evaluating a solution, the data is used to calculate the objective score and to check the constraints, and the results are combined into an aggregated evaluation. The exact result depends on the type of constraints that were added:
+When using `ProblemWithData`, two types of constraints can be specified:
 
- - **Dominating constraints** dominate the entire evaluation, in the sense that for any solution that violates such constraint, the objective is ignored and the worst possible evaluation is returned.
+ - **Rejecting constraints**: solutions that violate any of these constraints will be rejected during search, regardless of their evaluation. For such solutions, `rejectSolution(...)` of the `Problem` interface will return `true`.
 
- - **Penalizing constraints** assign a penalty to the objective score, which is usually designed to reflect the severeness of the violation. Solutions which are closer to satisfaction will then be favoured over solutions which violate the constraints more severely. No penalty is assigned to solutions satisfying the constraint.
+ - **Penalizing constraints** do not immediately reject solutions, but assign a penalty to their evaluation computed by the objective function, where the precise penalty is usually designed to reflect the amount of violation. Solutions which are closer to satisfaction will then be favoured over solutions which violate the constraints more severely. No penalty is assigned to solutions satisfying the constraints.
 
 [[images/uml/core/problems.png]]
 
