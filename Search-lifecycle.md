@@ -13,7 +13,7 @@ Calling `start()` starts a search run. First, the search executes an internal pr
 
 While running, the search may repeatedly check whether it should continue using `continueSearch()` (for example at the beginning of every step in a neighbourhood search). This method simply verifies whether the search status is still set to `RUNNING`. At the same time, the stop criterion checker periodically checks whether one of the stop criteria is satisfied by calling `searchShouldStop(Search)` on each of the contained stop criteria.
 
-In case any stop criterion is fulfilled, the checker asks the search to stop by calling `stop()`. This sets the search status to `TERMINATING` -- causing `continueSearch()` to return false -- but lets the search continue until it can gracefully stop. After requesting the search to stop, the checker itself also stops checking.
+When some stop criterion is fulfilled, the checker asks the search to stop by calling `stop()`. This sets the search status to `TERMINATING` -- causing `continueSearch()` to return false -- but lets the search continue until it can gracefully stop. After requesting the search to stop, the checker itself also stops checking.
 
 As soon as the search has detected that it was requested to stop, `runSearch()` returns and `searchStopped()` is executed internally. This takes care of any finalization and resets the search state to `IDLE`. Finally, `start()` returns and the search run is complete.
 
