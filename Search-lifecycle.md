@@ -9,19 +9,17 @@ The sequence diagram below shows how a search is started and subsequently termin
 
 When the search is created, it has status `IDLE` and creates its personal stop criterion checker, which holds a reference to the search. Any stop criteria added to the search are passed to this checker, after verifying whether the stop criterion is compatible with the specific search type; if not, an exception is thrown.
 
-Calling `start()` starts a search run. First, the search executes an internal procedure `searchStarted()` which takes care of initialization and checks any requirements, for example whether the search has been configured in a valid way. This check may throw an exception. After initialization, the search instructs the stop criterion checker to start checking in the background (runs in a separate thread). Then, the search status changes to `RUNNING` and an internal call is made to the abstract method `runSearch()` which will run the actual search procedure until the search is stopped.
+Calling `start()` starts a search run. First, the search executes an internal procedure `searchStarted()` which takes care of initialization and may check any requirements, for example whether the search has been configured validly. This check may throw an exception. After initialization, the search instructs the stop criterion checker to start checking in the background (runs in a separate timer thread that periodically checks the stop criteria). Then, the search status changes to `RUNNING` and an internal call is made to the abstract method `runSearch()` which will run the actual search procedure until the search is stopped.
 
-While running, the search may check whether it should to stop using `isRunning()` (for example before every step in a neighbourhood search). This method simply verifies whether the search status is still set to `RUNNING`. At the same time, the stop criterion checker periodically checks whether one of the stop criteria is satisfied by calling `searchShouldStop(Search)` on its contained stop criteria.
+While running, the search may repeatedly check whether it should continue using `continueSearch()` (for example at the beginning of every step in a neighbourhood search). This method simply verifies whether the search status is still set to `RUNNING`. At the same time, the stop criterion checker periodically checks whether one of the stop criteria is satisfied by calling `searchShouldStop(Search)` on each of the contained stop criteria.
 
-When a stop criterion is fulfilled, the stop criterion checker asks the search to stop by calling `stop()`. This sets the search status to `TERMINATING` -- causing `isRunning()` to return false -- but lets the search continue until it can gracefully stop.
+In case any stop criterion is fulfilled, the checker asks the search to stop by calling `stop()`. This sets the search status to `TERMINATING` -- causing `continueSearch()` to return false -- but lets the search continue until it can gracefully stop. After requesting the search to stop, the checker itself also stops checking.
 
-As soon as the search has detected that it was requested to stop, `runSearch()` returns and `searchStopped()` is executed. This takes care of any finalization, instruct the stop criterion checker to stop checking, and resets the search state to `IDLE`. Finally, `start()` returns and the search run is complete.
+As soon as the search has detected that it was requested to stop, `runSearch()` returns and `searchStopped()` is executed internally. This takes care of any finalization and resets the search state to `IDLE`. Finally, `start()` returns and the search run is complete.
 
-Note that `start()` does not have a return type (void). When the search run is complete, the best solution found during search can be obtained by calling `getBestSolution()`, and `getBestSolutionEvaluation()` for its corresponding evaluation.
+Note that `start()` does not have a return type (void). When the search run is complete, the best solution found during search can be obtained using `getBestSolution()`, and `getBestSolutionEvaluation()` for its corresponding evaluation.
 
-An idle search may be restarted. The search state is retained across subsequent runs, including the best solution found so far, and the current solution in case of a neighbourhood search. State elements of specific searches are also retained, e.g. the current neighbourhood in variable neighbourhood search, the tabu memory in tabu search, the already explored part of the search space in exhaustive search, etc.
-
-If desired, the search state may be reset by calling `resetState()`. Then, the next run will behave as if it were the first run. This method should be appropriately extended for every specific search so that the entire search state is indeed reset.
+An idle search may be restarted. The search state is retained across subsequent runs, including the best solution found so far, and the current solution in case of a neighbourhood search. State elements of specific searches, such as the current neighbourhood in variable neighbourhood search, the tabu memory in tabu search, the already explored part of the search space in exhaustive search, etc. are also retained across runs -- unless explicitly stated otherwise in their documentation.
 
 On the other hand, the following metadata applies to the current run only:
 
@@ -40,10 +38,11 @@ It is possible that a search comes to its natural end instead of being requested
 
 In such case, the search calls `stop()` internally, which has exactly the same effect as if `stop()` were called by the stop criterion checker. The status first goes to `TERMINATING` and then `IDLE`, after finalization.
 
-The diagram below demonstrates this scenario, where the stop criteria have been omitted.
+The diagram below demonstrates this scenario. The stop criterion checker is again included in the diagram, but now it is never activated since no stop criteria have been assigned. Calling `startChecking()` simply does not have any effect, i.e. the timer thread dedicated to checking the stop criteria is never started.
+
+When the search has stopped, it informs the checker that it can stop checking. In this particular scenario, this call could have been omitted since the checker was inactive, but in general, it may very well be actively checking stop criteria when the search terminates internally. In such case, it is important that the search does terminate the checker.
 
 [[images/search-lifecycle/search-lifecycle-natural-end.png]]
-
 
 
 
