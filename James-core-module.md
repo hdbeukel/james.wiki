@@ -30,7 +30,7 @@ When using `ProblemWithData`, the data is separated from the objective and the c
 
 The main search related components are displayed in the diagram below. It shows the interface of a general `Search` and the `NeighbourhoodSearch` subtype, as well as a `SearchListener` and the corresponding subtype `NeighbourhoodSearchListener`, which are informed by the search when specific events have occurred, and a `StopCriterion`, which may decide to terminate the search when a certain condition is met. A stop criterion might be suited for a specific search type only. For example, a stop criterion that limits the number of steps of a neighbourhood search can not be applied to a general search. Therefore, it can be verified whether a specific stop criterion is compatible with a given search.
 
-Two neighbourhood search subtypes are also defined: `AbstractFixedNeighbourhoodSearch` and `AbstractVariableNeighbourhoodSearch`. The former provides an abstraction of neighbourhood searches with a fixed neighbourhood, e.g. basic local search or steepest descent, while the latter models a neighbourhood search with multiple neighbourhoods, such as one of the many variants of variable neighbourhood search or variable neighbourhood descent.
+Two neighbourhood search subtypes are also defined: `AbstractFixedNeighbourhoodSearch` and `AbstractVariableNeighbourhoodSearch`. The former provides an abstraction of neighbourhood searches with a fixed neighbourhood, e.g. steepest descent or Metropolis search, while the latter models a neighbourhood search with multiple neighbourhoods, such as one of the many variants of variable neighbourhood search or variable neighbourhood descent.
 
 [[images/uml/core/search.png]]
 
