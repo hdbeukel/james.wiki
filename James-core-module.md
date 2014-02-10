@@ -120,7 +120,7 @@ When small subsets are desired, it is advised to set L > R to avoid long runtime
 
 ##### Basic Parallel Search
 
-The *Basic Parallel Search* algorithm simply runs a (possibly heterogeneous) collection of other searches in parallel and keeps track of the global best solution found by any subsearch. It provides an easy way to create a hybrid parallel search.
+The *Basic Parallel Search* algorithm simply runs a (possibly heterogeneous) collection of other searches in parallel and keeps track of the global best solution found by any subsearch. It provides an easy way to create a parallel hybrid search.
 
 [[images/uml/core/algo-detailed.png]]
 
