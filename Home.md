@@ -15,3 +15,12 @@ Search lifecycle
 ---
 
 A detailed description of the lifecycle of a search can be found [here](Search-lifecycle), explaining the different search statuses and how transitions are made between them.
+
+Javadoc API
+---
+
+The API of the current development snapshots is hosted on the James website:
+
+ - [James core API](http://www.jamesframework.org/api/core/index.html)
+ - [James extensions API](http://www.jamesframework.org/api/ext/index.html)
+
