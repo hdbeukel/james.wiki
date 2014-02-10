@@ -34,7 +34,7 @@ Two neighbourhood search subtypes are also defined: `AbstractFixedNeighbourhoodS
 
 [[images/uml/core/search.png]]
 
-Neighbourhoods are implemented as shown in the diagram below. They are capable of generating a random move or a list of all possible moves that modify a given solution into a similar, neighbouring solution. A move can be applied to the solution to transform it into the corresponding neighbour, and can be undone to go back to the current solution.
+Neighbourhoods are implemented as shown in the diagram below. They are capable of generating a random move or a set of all possible moves that modify a given solution into a similar, neighbouring solution. A move can be applied to the solution to transform it into the corresponding neighbour, and can be undone to go back to the current solution.
 
 [[images/uml/core/neigh.png]]
 
