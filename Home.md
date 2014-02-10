@@ -24,3 +24,7 @@ The API of the current development snapshots is hosted on the James website:
  - [James core API](http://www.jamesframework.org/api/core/index.html)
  - [James extensions API](http://www.jamesframework.org/api/ext/index.html)
 
+Note that these snapshots may change without notice until a first stable version is released.
+
+
+
