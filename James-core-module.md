@@ -132,6 +132,6 @@ Finally, the diagram below shows some more details of the abstract search compon
  - maximum steps since last improvement
  - maximum time since last improvement
 
-The first criterion is general and can be applied to any search, while the latter four are only applicable to neighbourhood searches. Note that the metadata used for these stop criteria applies to the current run only, in case the search has been (re)started several times. Every search has an internal `StopCriterionChecker` which is responsible for periodically checking the stop criteria while the search is running, requesting the search to stop as soon as one of the stop criteria is satisfied. Finally, a `SearchStatus` is introduced which is related to the [lifecycle of a search](Search-lifecycle).
+Note that the metadata used for these stop criteria applies to the current run only, in case the search has been (re)started several times. Every search has an internal `StopCriterionChecker` which is responsible for periodically checking the stop criteria while the search is running, requesting the search to stop as soon as one of the stop criteria is satisfied. Finally, a `SearchStatus` is introduced which is related to the [lifecycle of a search](Search-lifecycle).
 
 [[images/uml/core/search-detailed.png]]
