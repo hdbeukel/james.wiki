@@ -7,7 +7,7 @@ The diagram below presents an overview of the crucial components of the core mod
 
 [[images/uml/core/overview.png]]
 
-The `Search` is the controlling unit with the task of solving a given `Problem`. Both the search and the problem have a single parameter `SolutionType`, the search will construct a solution of this type to solve the problem.
+The `Search` is the controlling unit with the task of solving a given `Problem`. Both the search and the problem have a single parameter `SolutionType`, the search will construct a solution of this type to solve the problem. There is a clear separation between concepts used for problem specification (left side of the diagram) and search implementation (right side). In general, searches only _talk_ to the `Problem` interface and the precise problem specification is hidden behind this interface.
 
 A useful abstraction is provided by `ProblemWithData`, which separates data from objectives and constraints (if any). The data can be modelled as any custom `DataType` in combination with an objective which evaluates solutions given this data, and possibly some constraints that validate solutions, again using the data.
 
@@ -15,10 +15,10 @@ The `NeighbourhoodSearch` is a frequently used search type which keeps track of 
 
 Every search can have one or more stop criteria that terminate the search when a certain condition is met (e.g. maximum runtime), if the search did not come to its natural end before that time. Many neighbourhood searches never come to a natural end, so they fully rely on stop criteria for termination. Finally, a search may have several listeners which are informed when certain events occur, e.g. when the search is started/stopped, or whenever a new best solution has been found.
 
-Packages
+Problems, searches and neighbourhoods
 ---
 
-The core module is subdivided in several packages with different responsibilities, for example a distinction is made between components related to problem specification and those related to search. The key components of the problems package are shown in the diagram below: the general `Problem` interface, the abstract `ProblemWithData` and interfaces of objectives and constraints. The `DataType` is not confined in any way, as it is very problem specific; therefore any object can be used to model the data, in combination with objectives and constraints that handle this type of data.
+The core module is subdivided in several packages with different responsibilities. For example a distinction is made between components related to problem specification and those related to search. The key components of the problems package are shown in the diagram below: the general `Problem` interface, the abstract `ProblemWithData` and interfaces of objectives and constraints. The `DataType` is not confined in any way, as it is very problem specific; therefore any object can be used to model the data, in combination with objectives and constraints that handle this type of data.
 
 When using `ProblemWithData`, the data is separated from the objective and the constraints (if any). The objective is used to evaluate solutions, and two types of constraints can be specified:
 
