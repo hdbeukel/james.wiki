@@ -18,7 +18,7 @@ Every search can have one or more stop criteria that terminate the search when a
 Problems, searches and neighbourhoods
 ---
 
-The core module consists of several packages with different responsibilities. There are two major packages containing components related to problem specification and search, respectively.
+The core module consists of several packages with different responsibilities. There are two major packages containing components related to problem specification and search implementation, respectively, which are both further subdivided in smaller packages.
 
 The key components of the problems package are shown in the diagram below: the general `Problem` interface, the abstract `ProblemWithData` and interfaces of objectives and constraints. The `DataType` is not confined in any way, as it is very problem specific; therefore any object can be used to model the data, in combination with objectives and constraints that handle this type of data.
 
