@@ -132,14 +132,16 @@ The *Basic Parallel Search* algorithm simply runs a (possibly heterogeneous) col
 
 [[images/uml/core/algo-detailed.png]]
 
-Finally, the diagram below shows some more details of the abstract search components. It contains two abstract classes `AbstractSearch` and `AbstractNeighbourhoodSearch`, which implement shared functionality of general searches and neighbourhood searches, respectively. The diagram also shows several specific stop criteria, including
+Finally, the diagram below shows some more details of the abstract search classes. In addition to the public methods introduced before, some protected methods of `Search` and `NeighbourhoodSearch` are also shown here.
+
+The diagram also presents the specific stop criteria which are provided out-of-the-box:
 
  - maximum runtime
  - maximum number of steps
- - minimum delta (improvement in evaluation of current best solution over previous best solution)
- - maximum steps since last improvement
  - maximum time since last improvement
+ - maximum steps since last improvement
+ - minimum delta (improvement of current best solution over previous best solution)
 
-Note that the metadata used for these stop criteria applies to the current run only, in case the search has been (re)started several times. Every search has an internal `StopCriterionChecker` which is responsible for periodically checking the stop criteria while the search is running, requesting the search to stop as soon as one of the stop criteria is satisfied. Finally, a `SearchStatus` is introduced which is related to the [lifecycle of a search](Search-lifecycle).
+Note that the metadata used for these stop criteria applies to the current run only, in case the search has been (re)started several times (see [search lifecycle](Search-lifecycle)). Every search has an internal `StopCriterionChecker` which is responsible for periodically checking the stop criteria while the search is running, requesting the search to stop as soon as one of the stop criteria is satisfied.
 
 [[images/uml/core/search-detailed.png]]
