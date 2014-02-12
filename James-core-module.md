@@ -15,7 +15,7 @@ The `NeighbourhoodSearch` is a frequently used search type which keeps track of 
 
 Every search can have one or more stop criteria that terminate the search when a certain condition is met (e.g. maximum runtime), if the search did not come to its natural end before that time. Many neighbourhood searches never come to a natural end, so they fully rely on stop criteria for termination. Finally, a search may have several listeners which are informed when certain events occur, e.g. when the search is started/stopped, or whenever a new best solution has been found.
 
-Problems, searches and neighbourhoods
+Problems and searches
 ---
 
 The core module consists of several packages with different responsibilities. There are two major packages containing components related to problem specification and search implementation, respectively, which are both further subdivided in smaller packages.
