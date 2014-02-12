@@ -11,9 +11,9 @@ When the search is created, it has status `IDLE` and creates its personal stop c
 
 Calling `start()` starts a search run. First, the search executes an internal procedure `searchStarted()` which takes care of initialization and may check any requirements, for example whether the search has been configured validly. This check may throw an exception. After initialization, the search instructs the stop criterion checker to start checking in the background (runs in a separate timer thread that periodically checks the stop criteria). Then, the search status changes to `RUNNING` and a loop is initiated in which `searchStep()` is iteratively called until `continueSearch()` returns `false` because the search was requested to stop.
 
-At the same time, the stop criterion checker periodically checks whether one of the stop criteria is satisfied by calling `searchShouldStop(Search)` on each of the contained stop criteria. When some stop criterion is fulfilled, the checker asks the search to stop by calling `stop()`. This sets the search status to `TERMINATING` -- causing `continueSearch()` to return `false` -- but lets the search continue until it can gracefully stop. After requesting the search to stop, the checker itself also stops checking.
+At the same time, the stop criterion checker periodically checks whether one of the stop criteria is satisfied by calling `searchShouldStop(Search)` on each of the contained stop criteria. When some stop criterion is fulfilled, the checker asks the search to stop by calling `stop()`. This sets the search status to `TERMINATING` -- causing `continueSearch()` to return `false` -- but lets the search continue until it has finished its current step. After requesting the search to stop, the checker itself also stops checking.
 
-Before the next iteration of the search loop, the search detects that is was requested to stop, so the loop is terminated. Subsequently, `searchStopped()` is executed internally. This takes care of any finalization and resets the search state to `IDLE`. Finally, `start()` returns and the search run is complete.
+Before the next iteration of the search loop, the search detects that is was requested to stop, so the loop is terminated. Subsequently, `searchStopped()` is executed internally, which takes care of any finalization. Finally, the search status goes back to IDLE and `start()` returns, as the search run is now complete.
 
 Note that `start()` does not have a return type (void). When the search run is complete, the best solution found during search can be obtained using `getBestSolution()`, and `getBestSolutionEvaluation()` for its corresponding evaluation.
 
@@ -25,7 +25,7 @@ On the other hand, the following metadata applies to the current run only:
  - current number of steps
  - time/steps since last improvement
  - minimum delta
- - number of accepted/rejected moves
+ - number of accepted/rejected moves (for neighbourhood searches only)
 
 Therefore, stop criteria relying on this metadata operate on a per-run basis.
 
