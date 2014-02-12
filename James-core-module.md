@@ -32,7 +32,7 @@ When using `ProblemWithData`, the data is separated from the objective and the c
 
 The main search related components are displayed in the diagram below. It shows all public methods of the abstract `Search` class and the `NeighbourhoodSearch` subtype, which can be called to start and stop the search, to attach search listeners or stop criteria, and to access data such as the best solution found so far.
 
-The `SearchListener` interface specifies callbacks which are executed by the search when certain events occur, for example when a new best solution has been found. These are extended in `NeighbourhoodSearchListener` with a neighbourhood search specific callback fired whenever the current solution has been modified. Finally, a `StopCriterion` can decide to terminate the search when a certain condition is met.
+The `SearchListener` interface specifies callbacks which are executed by the search when certain events occur, for example when a new best solution has been found. These are extended in `NeighbourhoodSearchListener` with a neighbourhood search specific callback fired whenever the current solution has been modified. A `StopCriterion` can decide to terminate the search when a certain condition is met.
 
 Two abstract neighbourhood search subtypes are also defined: `SingleNeighbourhoodSearch` and `MultiNeighbourhoodSearch`. The former provides an abstraction of neighbourhood searches with a single neighbourhood, e.g. steepest descent or Metropolis search, while the latter models a neighbourhood search with multiple neighbourhoods, such as one of the many variants of variable neighbourhood search or variable neighbourhood descent.
 
