@@ -34,6 +34,8 @@ The main search related components are displayed in the diagram below. It shows 
 
 Two abstract neighbourhood search subtypes are also defined: `SingleNeighbourhoodSearch` and `MultiNeighbourhoodSearch`. The former provides an abstraction of neighbourhood searches with a single neighbourhood, e.g. steepest descent or Metropolis search, while the latter models a neighbourhood search with multiple neighbourhoods, such as one of the many variants of variable neighbourhood search or variable neighbourhood descent.
 
+Each search has a specific status at any point in time, represented by the `SearchType` enumeration. It can either be IDLE, RUNNING or TERMINATING. A search is IDLE when it has just been created or after it has completed a search run. Whenever a search is started, it goes to status RUNNING. When it is requested to stop, its status goes to TERMINATING after which the search will stop as soon as possible. More details about the lifecycle of a search can be found [here](Search-lifecycle).
+
 [[images/uml/core/search.png]]
 
 Neighbourhoods are implemented as shown in the diagram below. They are capable of generating a random move or a set of all possible moves that modify a given solution into a similar, neighbouring solution. A move can be applied to the solution to transform it into the corresponding neighbour, and can be undone to go back to the current solution.
