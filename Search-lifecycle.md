@@ -13,7 +13,7 @@ Calling `start()` starts a search run. First, the search executes an internal pr
 
 At the same time, the stop criterion checker periodically checks whether one of the stop criteria is satisfied by calling `searchShouldStop(Search)` on each of the contained stop criteria. When some stop criterion is fulfilled, the checker asks the search to stop by calling `stop()`. This sets the search status to `TERMINATING` -- causing `continueSearch()` to return `false` -- but lets the search continue until it can gracefully stop. After requesting the search to stop, the checker itself also stops checking.
 
-At the beginning of the next iteration of the search loop, the search detects that is was requested to stop, so the loop is terminated. Subsequently, `searchStopped()` is executed internally. This takes care of any finalization and resets the search state to `IDLE`. Finally, `start()` returns and the search run is complete.
+Before the next iteration of the search loop, the search detects that is was requested to stop, so the loop is terminated. Subsequently, `searchStopped()` is executed internally. This takes care of any finalization and resets the search state to `IDLE`. Finally, `start()` returns and the search run is complete.
 
 Note that `start()` does not have a return type (void). When the search run is complete, the best solution found during search can be obtained using `getBestSolution()`, and `getBestSolutionEvaluation()` for its corresponding evaluation.
 
