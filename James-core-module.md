@@ -132,9 +132,11 @@ The *Basic Parallel Search* algorithm simply runs a (possibly heterogeneous) col
 
 [[images/uml/core/algo-detailed.png]]
 
-Finally, the diagram below shows some more details of the abstract search classes. In addition to the public methods introduced before, some protected methods of `Search` and `NeighbourhoodSearch` are also shown here, which may be called from a specific search in its implementation of `searchStep()`, for example to check whether a solution improves over an other solution, to update the best solution, to evaluate and subsequently either accept or reject a move, etc.
+Finally, the diagram below shows some more details of the abstract search classes. In addition to the public methods introduced before, some protected utility methods of `Search` and `NeighbourhoodSearch` are also shown here, for example to check whether a solution improves over an other solution, to update the best solution, to evaluate and subsequently either accept or reject a move, etc.
 
-The `searchStep()` method is the only abstract method of a search, which is repeatedly called until the search was requested to stop or comes to its natural end. Every specific algorithm implements it according to the corresponding search strategy. At the beginning of every step, `continueSearch()` is called to check wether the search should continue. Some searches might consist of a single step only, and terminate when this step is complete. Other searches might repeatedly perform certain actions, such as neighbourhood searches which repeatedly modify the current solution.
+The `searchStep()` method is the only abstract method of a search, which is repeatedly called until the search was requested to stop or comes to its natural end. Every specific algorithm implements it according to the corresponding search strategy. Before every step, `continueSearch()` is called to check wether the search should continue. Some searches might consist of a single step only, and terminate when this step is complete. Other searches might repeatedly perform actions in a series of steps, such as neighbourhood searches which repeatedly modify the current solution.
+
+Two other protected methods, `searchStarted()` and `searchStopped()`, can be overridden in a specific search to perform initialization and finalization, respectively. They are called only once at the beginning and end of a search run. For a general search, their default implementation is empty. For a neighbourhood search, initialization takes care of creating a random initial solution if no current solution has been set.
 
 The diagram also presents the specific stop criteria which are provided out-of-the-box:
 
