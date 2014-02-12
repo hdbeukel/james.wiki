@@ -47,7 +47,7 @@ Neighbourhoods are implemented as shown in the diagram below. They are capable o
 Detailed class diagrams
 ---
 
-As James is mainly focused on subset selection problems, the core module contains specific components for subset selection. The UML diagrams below provide more details about the architecture of the core, including these subset selection components, specific searches, etc.
+As James is mainly focused on subset selection problems, the core module contains specific components for subset selection. The UML diagrams below provide more details about the architecture of the core, including these subset selection components, specific search algorithms, provided stop criteria, etc.
 
 Subset problems are modelled at an abstract level by assuming that the entities from which a subset is to be selected are each uniquely identified by an integer ID. The problem then comes down to selecting a subset of IDs, where the subset data provides the connection between these IDs and the underlying entities. This data is then used by the objective and constraints to evaluate a given subset solution.
 
