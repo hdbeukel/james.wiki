@@ -51,6 +51,8 @@ As James is mainly focused on subset selection problems, the core module contain
 
 Subset problems are modelled at an abstract level by assuming that the entities from which a subset is to be selected are each uniquely identified by an integer ID. The problem then comes down to selecting a subset of IDs, where the subset data provides the connection between these IDs and the underlying entities. This data is then used by the objective and constraints to evaluate a given subset solution.
 
+The easiest way to implement a subset problem is to use the predefined `SubsetProblemWithData` and to plug in some specific subset data, together with an objective and possibly some constraints that evaluate and validate subset solutions using this data. The `SubsetData` interface contains a single method `getIDs()` which allows the general framework to reason with these IDs, instead of the actual underlying entities. A specific problem's objective and constraints can then call custom methods on the specific underlying subset data implementation, which map IDs of selected items on the actual data.
+
 [[images/uml/core/problems-detailed.png]]
 
 Subset neighbourhoods generate moves that modify the set of selected IDs by adding, deleting or swapping some IDs, which creates a neighbouring subset solution. The basic neighbourhoods provided in the core module always add and/or remove a single ID only:
