@@ -23,9 +23,9 @@ On the other hand, the following metadata applies to the current run only:
 
  - current runtime
  - current number of steps
- - time/steps since last improvement
+ - time and steps without improvement
  - minimum delta
- - number of accepted/rejected moves (for neighbourhood searches only)
+ - number of accepted and rejected moves (for neighbourhood searches only)
 
 Therefore, stop criteria relying on this metadata operate on a per-run basis.
 
