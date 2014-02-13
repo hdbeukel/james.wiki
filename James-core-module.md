@@ -142,9 +142,9 @@ The diagram also presents the specific stop criteria which are provided out-of-t
 
  - maximum runtime
  - maximum number of steps
- - maximum time since last improvement
- - maximum steps since last improvement
- - minimum delta (improvement of current best solution over previous best solution)
+ - maximum time without improvement
+ - maximum steps without improvement
+ - minimum delta (amount of improvement between consecutive best known solutions)
 
 Note that the metadata used for these stop criteria applies to the current run only, in case the search has been (re)started several times (see [search lifecycle](Search-lifecycle)). Every search has an internal `StopCriterionChecker` which is responsible for periodically checking the stop criteria while the search is running, requesting the search to stop as soon as one of the stop criteria is satisfied.
 
