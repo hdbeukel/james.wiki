@@ -111,6 +111,10 @@ When a neighbour was picked using the last neighbourhood Nk, without yielding an
 
 ### Other searches
 
+##### Random Search
+
+*Random Search* iteratively samples a random solution and checks whether a new best solution has been found. It is a very basic algorithm and can for example be used for comparison with other searches, to assess whether they are able to find better results.
+
 ##### Exhaustive Search
 
 *Exhaustive Search* simply traverses the entire solution space, evaluating every possible solution and selecting the best one. This algorithm *__guarantees__* to find the best solution, but soon becomes infeasible for realistic problems of realistic size. However, it may be useful for problems with a reasonably small solution space.
