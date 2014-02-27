@@ -12,7 +12,7 @@ Advanced subset neighbourhoods
 
 _(**Note**: not yet implemented in the current snapshot)_
 
-Several advanced subset neighbourhoods are provided in the extensions, which generate moves that simultaneously add and/or delete multiple IDs to/from the set of selected IDs, whereas the basic moves from the core module always add and/or delete a single ID only. These larger neighbourhoods might aid in escaping from local optima, but also have a disadvantage (depending on the specific search): they increase the complexity of finding the best move, if applicable, and may decrease the probability of obtaining a good neighbour when applying a random move, because neighbours become less similar to the current solution.
+Advanced subset neighbourhoods generate moves that simultaneously add and/or delete multiple IDs to/from the set of selected IDs, whereas the basic moves from the core module always add and/or delete a single ID only. These larger neighbourhoods might aid in escaping from local optima, but also have a disadvantage: they increase the complexity of finding the best move, if applicable, and may decrease the probability of obtaining a good neighbour when applying a random move.
 
 The following neighbourhoods are provided:
 
