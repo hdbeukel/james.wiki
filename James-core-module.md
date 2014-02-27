@@ -160,7 +160,7 @@ Finally, the diagram below shows some more details of the abstract search classe
 
 The `searchStep()` method is the only abstract method of a search, which is repeatedly called until the search was requested to stop or comes to its natural end. Every specific algorithm implements it according to the corresponding search strategy. Before every step, `continueSearch()` is called to check wether the search should continue. Some searches might consist of a single step only, and terminate when this step is complete. Other searches might repeatedly perform actions in a series of steps, such as neighbourhood searches which repeatedly modify the current solution.
 
-Two other protected methods, `searchStarted()` and `searchStopped()`, can be overridden in a specific search to perform initialization and finalization, respectively. They are called only once at the beginning and end of a search run. For a general search, their default implementation is empty. For a neighbourhood search, initialization takes care of creating a random initial solution if no current solution has been set.
+Two other protected methods, `searchStarted()` and `searchStopped()`, can be overridden in a specific search to perform initialization and finalization, respectively. They are called only once at the beginning and end of a search run. It is important to always call `super.searchStarted()` and `super.searchStopped()` from any overriding implementation in a specific search, to ensure that general initialization and finalization is correctly performed (per run metadata, setting a random initial solution in a neighbourhood search, ...).
 
 The diagram also presents the specific stop criteria which are provided out-of-the-box:
 
