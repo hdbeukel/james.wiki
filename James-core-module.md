@@ -73,7 +73,7 @@ A wide range of algorithms are provided in the core, among which many neighbourh
 
 ##### Steepest Descent (hill climbing)
 
-*Steepest Descent* is similar to random descent, with the only difference that the best neighbour is always selected instead of a random neighbour, as long as an improvement is obtained.
+*Steepest Descent* is similar to random descent, with the only difference that the best neighbour is always selected instead of a random neighbour, as long as an improvement is obtained. When no more improvement is found, the search stops.
 
 ##### Tabu Search
 
