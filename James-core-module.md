@@ -71,9 +71,7 @@ A wide range of algorithms are provided in the core, among which many neighbourh
 
 *Random Descent* is the most basic local search algorithm, which iteratively picks a random neighbour and accepts it if and only if it is better than the current solution.
 
-##### Steepest Descent
-
-_(**Note**: not yet implemented in the current snapshot)_
+##### Steepest Descent (hill climbing)
 
 *Steepest Descent* is similar to random descent, with the only difference that the best neighbour is always selected instead of a random neighbour, as long as an improvement is obtained.
 
