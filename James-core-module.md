@@ -162,7 +162,7 @@ The `searchStep()` method is the only abstract method of a search, which is repe
 
 Two other protected methods, `searchStarted()` and `searchStopped()`, can be overridden in a specific search to perform initialization and finalization, respectively. They are called only once at the beginning and end of a search run. It is important to always call `super.searchStarted()` and `super.searchStopped()` from any overriding implementation in a specific search, to ensure that general initialization and finalization is correctly performed (per run metadata, setting a random initial solution in a neighbourhood search, ...).
 
-The diagram also presents the specific stop criteria which are provided out-of-the-box:
+The diagram also lists several stop criteria which are provided out-of-the-box:
 
  - maximum runtime
  - maximum number of steps
