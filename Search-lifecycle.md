@@ -7,11 +7,11 @@ The sequence diagram below shows how a search is started and subsequently termin
 
 [[images/search-lifecycle/search-lifecycle-with-stop-crit.png]]
 
-When the search is created, it has status `IDLE` and creates its personal stop criterion checker, which holds a reference to the search. Any stop criteria added to the search are passed to this checker.
+When the search is created, it has status `IDLE` and creates its personal stop criterion checker, which holds a reference to the search. Any stop criteria added to the search are passed to this checker, after verifying compatibility.
 
-Calling `start()` starts a search run. First, the status goes to `INITIALIZING` and the search executes an internal procedure `searchStarted()` which takes care of initialization and may check any requirements, for example whether the search has been configured validly. This check may throw an exception. Subsequently, the search instructs the stop criterion checker to start checking in the background (runs in a separate timer thread that periodically checks the stop criteria). Then, the search status changes to `RUNNING` and a loop is initiated in which `searchStep()` is iteratively called until `continueSearch()` returns `false` because the search was requested to stop.
+Calling `start()` starts a search run. First, the status goes to `INITIALIZING` and the search executes an internal procedure `searchStarted()` which takes care of initialization and may check some requirements, for example whether the search has been configured validly. This check may throw an exception. Subsequently, the search instructs the stop criterion checker to start checking in the background. For this purpose, the checker schedules a repeated task for periodical execution, by default with a period of 1 second, in a separate thread. Then, the search status changes to `RUNNING` and a loop is initiated in which `searchStep()` is iteratively called until `continueSearch()` returns `false` because the search was requested to stop.
 
-At the same time, the stop criterion checker periodically checks whether one of the stop criteria is satisfied by calling `searchShouldStop(Search)` on each of the contained stop criteria. When some stop criterion is fulfilled, the checker asks the search to stop by calling `stop()`. This sets the search status to `TERMINATING` -- causing `continueSearch()` to return `false` -- but lets the search continue until it has finished its current step. After requesting the search to stop, the checker itself also stops checking.
+At the same time, the stop criterion checker periodically checks whether one of the stop criteria is satisfied by calling `searchShouldStop(Search)` on each of the contained stop criteria. When some stop criterion is fulfilled, the checker asks the search to stop by calling `stop()`. This sets the search status to `TERMINATING` -- causing `continueSearch()` to return `false` -- but lets the search continue until it has finished its current step. Upon requesting the search to stop, the checker also cancels further executions of the scheduled task dedicated to checking the stop criteria.
 
 Before the next iteration of the search loop, the search detects that is was requested to stop, so the loop is terminated. Subsequently, `searchStopped()` is executed internally, which takes care of any finalization. Finally, the search status goes back to IDLE and `start()` returns, as the search run is now complete.
 
@@ -32,11 +32,11 @@ Therefore, stop criteria relying on this metadata operate on a per-run basis.
 Search coming to its natural end
 ---
 
-It is possible that a search comes to its natural end instead of being requested to stop by a stop criterion, for example when exhaustive search has explored the entire solution space, when no more improvement is found by a steepest descent search, or if all neighbours have been declared tabu in tabu search.
+It is possible that a search comes to its natural end instead of being requested to stop by its stop criterion checker, for example when exhaustive search has explored the entire solution space, when no more improvement is found by a steepest descent search, or if all neighbours have been declared tabu in tabu search.
 
 In such case, the search calls `stop()` from within `searchStep()`, which has exactly the same effect as if `stop()` were called by the stop criterion checker. The status first goes to `TERMINATING` and then `IDLE`, after finalization.
 
-The diagram below demonstrates this scenario. The stop criterion checker is again included in the diagram, but now it is never activated since no stop criteria have been assigned. Calling `startChecking()` simply does not have any effect, i.e. the timer thread dedicated to checking the stop criteria is never started.
+The diagram below demonstrates this scenario. The stop criterion checker is again included in the diagram, but now it is never activated since no stop criteria have been assigned. Calling `startChecking()` simply does not have any effect, i.e. the task dedicated to checking the stop criteria is never scheduled.
 
 When the search has stopped, it informs the checker that it can stop checking. In this particular scenario, this call could have been omitted since the checker was inactive, but in general, it may very well be actively checking stop criteria when the search terminates internally. In such case, it is important that the search does terminate the checker.
 
