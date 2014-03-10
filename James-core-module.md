@@ -85,19 +85,9 @@ This memory keeps track of recently visited solutions, presence of specific attr
 
 ##### Metropolis Search
 
-_(**Note**: not yet implemented in the current snapshot)_
-
 *Metropolis Search* is an extension of random descent, where a neighbour that does not contain an improvement may still be accepted. The probability to accept such neighbour is proportional to the difference of its evaluation compared to that of the current solution and the *temperature* of the search. A high temperature allows a lot of freedom to escape from local optima, while lower temperatures ease convergence towards such local or global optimum.
 
-The basic *Metropolis Search* implementation in James has a fixed temperature. It may therefore not be very useful on its own, but it is for example used by the more advanced *Parallel Tempering* algorithm discussed below.
-
-##### Parallel Tempering
-
-_(**Note**: not yet implemented in the current snapshot)_
-
-*Parallel Tempering* (also referred to as *Replica Exchange Monte Carlo* or *REMC*) is an advanced algorithm that combines several Metropolis searches with different temperatures. Each of these subsearches repeatedly apply a series of moves on a separate solution, where the global best solution is tracked by the main search.
-
-Between consecutive runs of the Metropolis subsearches, solutions may be swapped between them, to push the most promising solutions towards the searches with the lowest temperatures, for the sake of convergence. On the other hand, *bad* solutions are shifted to *hot* replicas, where they can be freely modified in an attempt to improve them.
+The basic *Metropolis Search* implementation in James has a fixed temperature. It may therefore not be very useful on its own, but it is for example used by the more advanced *Parallel Tempering* algorithm.
 
 ##### Variable Neighbourhood Descent (VND)
 
@@ -122,6 +112,14 @@ _(**Note**: not yet implemented in the current snapshot)_
 When a neighbour was picked using the last neighbourhood Nk, without yielding an improvement, the search may either terminate, or may continue sampling neighbours using Nk in an attempt to still find an improvement. This behaviour can be configured by the user.
 
 ### Other searches
+
+##### Parallel Tempering
+
+_(**Note**: not yet implemented in the current snapshot)_
+
+*Parallel Tempering* (also referred to as *Replica Exchange Monte Carlo* or *REMC*) is an advanced algorithm that combines several Metropolis searches with different temperatures. Each of these subsearches repeatedly apply a series of moves on a separate solution, where the global best solution is tracked by the main search.
+
+Between consecutive runs of the Metropolis subsearches, solutions may be swapped between them, to push the most promising solutions towards the searches with the lowest temperatures, for the sake of convergence. On the other hand, *bad* solutions are shifted to *hot* replicas, where they can be freely modified in an attempt to improve them.
 
 ##### Random Search
 
