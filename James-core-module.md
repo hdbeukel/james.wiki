@@ -115,11 +115,9 @@ When a neighbour was picked using the last neighbourhood Nk, without yielding an
 
 ##### Parallel Tempering
 
-_(**Note**: not yet implemented in the current snapshot)_
-
 *Parallel Tempering* (also referred to as *Replica Exchange Monte Carlo* or *REMC*) is an advanced algorithm that combines several Metropolis searches with different temperatures. Each of these subsearches repeatedly apply a series of moves on a separate solution, where the global best solution is tracked by the main search.
 
-Between consecutive runs of the Metropolis subsearches, solutions may be swapped between them, to push the most promising solutions towards the searches with the lowest temperatures, for the sake of convergence. On the other hand, *bad* solutions are shifted to *hot* replicas, where they can be freely modified in an attempt to improve them.
+Between consecutive runs of the Metropolis subsearches, solutions may be swapped between them, to push the most promising solutions towards the searches with the lowest temperatures, for the sake of convergence. On the other hand, *bad* solutions are shifted to *hot* replicas, where they can be freely modified in an attempt to find further improvements.
 
 ##### Random Search
 
