@@ -19,7 +19,7 @@ A detailed description of the lifecycle of a search can be found [here](Search-l
 Javadoc API
 ---
 
-The API of the current development snapshots is hosted on the James website:
+The API of the current development snapshots is available at the James website:
 
  - [James core API](http://www.jamesframework.org/api/core/index.html)
  - [James extensions API](http://www.jamesframework.org/api/ext/index.html)
