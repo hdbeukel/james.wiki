@@ -1,4 +1,13 @@
-Some diagrams concerning the lifecycle of a search are presented here.
+This page contains detailed information about the lifecycle of a search.
+
+State diagram
+---
+
+Each search has a specific status at every point in time, which can be `IDLE`, `INITIALIZING`, `RUNNING`, `TERMINATING` or `DISPOSED`. When a search is created it has status `IDLE`. An idle search may be started by calling `start()` which will cause a status update to status `INITIALIZING`. After initialization, the status goes to `RUNNING` until the search is requested to stop. Then the status will be `TERMINATING` until the search run completes and the status goes back to `IDLE`.
+
+An idle search may be restarted several times. When a search is no longer used, it can be disposed by calling `dispose()`. A disposed search will release all its resources and can never be restarted. Note that it may be important to call `dispose()` after the last search run to ensure proper termination of the application, i.e. to prevent that searches are still holding on to some vital resources.
+
+[[images/state-diagram/state-diagram.png]]
 
 Search terminated by stop criterion
 ---
@@ -44,7 +53,6 @@ The diagram below demonstrates this scenario. The stop criterion checker is agai
 When the search has stopped, it informs the checker that it can stop checking. In this particular scenario, this call could have been omitted since the checker was inactive, but in general, it may very well be actively checking stop criteria when the search terminates internally. In such case, it is important that the search does terminate the checker.
 
 [[images/search-lifecycle/search-lifecycle-natural-end.png]]
-
 
 
 
