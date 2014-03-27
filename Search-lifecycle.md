@@ -29,6 +29,9 @@ On the other hand, the following metadata applies to the current run only:
 
 Therefore, stop criteria relying on this metadata operate on a per-run basis.
 
+When a search is no longer used, it may be disposed by calling `dispose()`, upon which the search releases all
+its resources. A disposed search can not be (re)started. It is strongly advised to always dispose a search that is no longer used, as not doing so may prevent termination of the application after the last search run (because the search might be holding on to some resources).
+
 Search coming to its natural end
 ---
 
