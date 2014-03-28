@@ -4,17 +4,15 @@ Developer documentation is posted here, in addition to the user documentation fo
 
 Components and architecture
 ---
-UML diagrams visualizing the components and architecture of the James framework can be found here:
+A detailed description of the components and architecture of the James framework can be found here, including UML diagrams:
 
  - [James core module](James-core-module)
  - [James extensions module](James-extensions-module)
 
-Some explanation is provided with the diagrams.
-
 Search lifecycle
 ---
 
-A detailed description of the lifecycle of a search can be found [here](Search-lifecycle), explaining the different search statuses and how transitions are made between them.
+More information about the lifecycle of a search is available [here](Search-lifecycle). It explains the different search statuses and the transitions between them.
 
 Javadoc API
 ---
