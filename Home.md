@@ -1,6 +1,6 @@
 Welcome to the James wiki!
 
-Developer documentation is posted here, in addition to the user documentation found at www.jamesframework.org.
+Developer documentation is posted here, in addition to the user documentation found at www.jamesframework.org (coming soon).
 
 Components and architecture
 ---
