@@ -5,7 +5,7 @@ State diagram
 
 Each search has a specific status at every point in time, which can be `IDLE`, `INITIALIZING`, `RUNNING`, `TERMINATING` or `DISPOSED`. When a search is created it has status `IDLE`. An idle search may be started by calling `start()` which will change the status to `INITIALIZING`. After initialization, the status goes to `RUNNING` until the search is requested to stop. Calling `stop()` sets the status to `TERMINATING` but the search is allowed to finish its current step so that it can gracefully terminate. Subsequently, the search run is complete and the status goes back to `IDLE`.
 
-An idle search may be restarted several times. When a search is no longer used, it can be disposed by calling `dispose()`. A disposed search will release all its resources and can never be restarted. Note that it may be important to call `dispose()` after the last search run to ensure proper termination of the application, i.e. to prevent that searches are still holding on to some vital resources.
+An idle search may be restarted several times, and its settings may be changed in between subsequent runs. However, when a search is no longer used, it should be disposed by calling `dispose()`. A disposed search will release all its resources and can never be restarted. It is important to always call `dispose()` after the last search run to ensure proper termination of the application, i.e. to prevent that searches are still holding on to vital resources (such as active thread pools) that prevent termination.
 
 [[images/state-diagram/state-diagram.png]]
 
