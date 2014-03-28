@@ -4,7 +4,7 @@ Developer documentation is posted here, in addition to the user documentation fo
 
 Components and architecture
 ---
-A detailed description of the components and architecture of the James framework can be found here, including UML diagrams:
+A detailed description of the components and architecture of the James framework, including UML diagrams, can be found here:
 
  - [James core module](James-core-module)
  - [James extensions module](James-extensions-module)
@@ -23,6 +23,5 @@ The API of the current development snapshots is available at the James website:
  - [James extensions API](http://www.jamesframework.org/api/ext/index.html)
 
 Note that these snapshots may change without notice until a first stable version is released.
-
 
 
