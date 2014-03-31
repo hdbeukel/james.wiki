@@ -99,7 +99,7 @@ _(**Note**: not yet implemented in the current snapshot)_
 
 _(**Note**: not yet implemented in the current snapshot)_
 
-*Variable Neighbourhood Search* is based on *Variable Neighbourhood Descent* but introduces an additional *shaking* operation. VNS iteratively applies VND until it stops in a local optimum from which none of the neighbourhoods yields an improvement. Then, the shaking step is applied which picks a random neighbour, from which the next run of VND is started.
+*Variable Neighbourhood Search* is based on *Variable Neighbourhood Descent* but introduces an additional *shaking* operation. VNS iteratively applies VND until it has arrived in a local optimum where none of the neighbourhoods contain an improvement. Then, the shaking step is applied which picks a random neighbour, from which the next run of VND is started.
 
 Initially, neighbourhood N1 is used for shaking, but when the last run of VND did not find a global improvement, it is replaced by neighbourhood N2, and so on. If the last VND run did find a new best solution, the shaking neighbourhood is reset to N1. The search stops when the last neighbourhood Nk has been applied for shaking, but the subsequent VND run did not find any improvement.
 
@@ -109,7 +109,7 @@ _(**Note**: not yet implemented in the current snapshot)_
 
 *Reduced Variable Neighbourhood Search* is a VNS approach based on random descent. It iteratively selects a random neighbour using the current neighbourhood Ni (initially starting with N1). If this neighbour is no improvement over the current solution, a new neighbour is sampled using the next neighbourhood; else, the neighbour is accepted and the neighbourhood is reset to N1.
 
-When a neighbour was picked using the last neighbourhood Nk, without yielding an improvement, the search may either terminate, or may continue sampling neighbours using Nk in an attempt to still find an improvement. This behaviour can be configured by the user.
+When a neighbour was picked using the last neighbourhood Nk, without yielding an improvement, the search may either terminate, or may continue sampling neighbours using Nk in an attempt to still find an improvement. This behaviour can be configured.
 
 ### Other searches
 
