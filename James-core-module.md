@@ -93,7 +93,7 @@ The basic *Metropolis Search* implementation in James has a fixed temperature. I
 
 _(**Note**: not yet implemented in the current snapshot)_
 
-*Variable Neighbourhood Descent* is an extension of steepest descent which uses a combination of multiple neighbourhoods N1, ..., Nk. Switching neighbourhoods may allow to escape from local optima. First, a steepest descent is performed using neighbourhood N1. When this neighbourhood does no longer contain an improvement, the other neighbourhoods are explored. If this leads to an improvement, the steepest descent is continued using neighbourhood N1, starting from the improved solution, else, the search terminates.
+*Variable Neighbourhood Descent* is an extension of steepest descent which uses a combination of multiple neighbourhoods N1, ..., Nk. Switching neighbourhoods may allow to escape from local optima. First, a steepest descent is performed using neighbourhood N1. When this neighbourhood does no longer contain an improvement, the other neighbourhoods N2, ..., Nk are explored one by one. If this leads to an improvement, the steepest descent algorithm continues using neighbourhood N1, starting from the improved solution, else, the search terminates.
 
 ##### Variable Neighbourhood Search (VNS)
 
