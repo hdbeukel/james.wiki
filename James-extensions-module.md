@@ -10,15 +10,11 @@ The extensions contain a `WeightedMultiObjective` which evaluates solutions by c
 Advanced subset neighbourhoods
 ---
 
-_(**Note**: not yet implemented in the current snapshot)_
+Two advanced (fixed size) subset neighbourhoods are provided. They generate moves that simultaneously swap multiple IDs, in contrast to the basic moves from the core module which always add and/or delete a single ID only. These larger neighbourhoods might aid in escaping from local optima, but also have a disadvantage: they significantly increase the complexity of finding the best move, when applying searches that generate all moves in every step, and may decrease the probability of obtaining a good neighbour when picking a random move.
 
-Advanced subset neighbourhoods generate moves that simultaneously add and/or delete multiple IDs to/from the set of selected IDs, whereas the basic moves from the core module always add and/or delete a single ID only. These larger neighbourhoods might aid in escaping from local optima, but also have a disadvantage: they increase the complexity of finding the best move, if applicable, and may decrease the probability of obtaining a good neighbour when applying a random move.
+The following two neighbourhoods are provided:
 
-The following neighbourhoods are provided:
-
- - The **MultiSwapNeighbourhood** generates moves in which a number of selected and unselected IDs are swapped (fixed subset size). The maximum number of swaps can be specified.
- - The **DisjointMultiSwapNeighbourhood** is similar to the previous neighbourhood, with one important difference: it generates moves that perform a *fixed* instead of a *maximum* number of swaps, so that neighbourhoods of different sizes are disjoint. This may be a very interesting property, for example in the context of variable neighbourhood searches.
- - The **MultiPerturbationNeighbourhood** generates moves that add and/or delete a (possibly different) number of IDs to/from the set of selected IDs. Therefore, it is suited for selection of subsets with variable size. The maximum number of additions and deletions can be specified.
- - The **DisjointMultiPerturbationNeighbourhood** is again similar to the previous neighbourhood, with the single difference that neighbourhoods of different sizes are now disjoint.
+ - The **MultiSwapNeighbourhood** generates moves that swap 1 up to k IDs between the selected and unselected set. The maximum number of swaps can be specified when creating the neighbourhood.
+ - The **DisjointMultiSwapNeighbourhood** is similar to the previous neighbourhood, with one important difference: it generates moves that always perform a *fixed* number of k swaps, so that neighbourhoods of different sizes are disjoint. This can be an interesting property, for example when applying variable neighbourhood searches.
 
 [[images/uml/ext/neigh-detailed.png]]
