@@ -15,6 +15,6 @@ Two advanced (fixed size) subset neighbourhoods are provided. They generate move
 The following two neighbourhoods are provided:
 
  - The **MultiSwapNeighbourhood** generates moves that swap 1 up to k IDs between the selected and unselected set. The maximum number of swaps can be specified when creating the neighbourhood.
- - The **DisjointMultiSwapNeighbourhood** is similar to the previous neighbourhood, with one important difference: it generates moves that always perform a *fixed* number of k swaps, so that neighbourhoods of different sizes are disjoint. This can be an interesting property, for example when applying variable neighbourhood searches.
+ - The **DisjointMultiSwapNeighbourhood** is similar to the previous neighbourhood, with one important difference: it generates moves that always perform a *fixed* number of k swaps, so that neighbourhoods of different sizes are disjoint. This can be an interesting property, for example when applying variable neighbourhood searches, to avoid unnecessary evaluations when proceeding with the next, larger neighbourhood.
 
 [[images/uml/ext/neigh-detailed.png]]
