@@ -99,9 +99,9 @@ _(**Note**: not yet implemented in the current snapshot)_
 
 _(**Note**: not yet implemented in the current snapshot)_
 
-*Reduced Variable Neighbourhood Search* is a VND alternative based on random descent. It iteratively selects a random neighbour using the current neighbourhood N<sub>i</sub> (initially starting with N<sub>1</sub>). If this neighbour is no improvement over the current solution, a new neighbour is sampled using the next neighbourhood; else, the neighbour is accepted and the neighbourhood is reset to N<sub>1</sub>.
+*Reduced Variable Neighbourhood Search* is a VND alternative based on random descent. It iteratively selects a random neighbour using the current neighbourhood N<sub>i</sub> (initially starting with N<sub>1</sub>). If this neighbour is no improvement over the current solution, a new neighbour is sampled using the next neighbourhood; else, the neighbour is accepted and the neighbourhood is reset to N<sub>1</sub>. If all neighbourhoods have been used, RVNS also cyclically resets the neighbourhood to N<sub>1</sub>.
 
-If all neighbourhoods have been used, RVNS cyclically resets the neighbourhood to N<sub>1</sub>. Therefore, the search never terminates internally and continues until a stop condition is met.
+Reduced variable neighbourhood search never terminates internally but continues until a stop condition is met.
 
 ##### Variable Neighbourhood Search (VNS)
 
