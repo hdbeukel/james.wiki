@@ -15,7 +15,7 @@ The `NeighbourhoodSearch` is a frequently used search type which keeps track of 
 
 Every search can have one or more stop criteria that terminate the search when a certain condition is met (e.g. maximum runtime), if the search did not come to its natural end before that time. Many neighbourhood searches never come to a natural end, so they fully rely on stop criteria for termination. Finally, a search may have several listeners which are informed when certain events occur, e.g. when the search is started/stopped, or whenever a new best solution has been found.
 
-Problems and searches
+General problem and search specifications
 ---
 
 The core module consists of several packages with different responsibilities. There are two major packages containing components related to problem specification and search implementation, respectively, which are both further subdivided in smaller packages.
@@ -44,10 +44,12 @@ Neighbourhoods are implemented as shown in the diagram below. They are capable o
 
 [[images/uml/core/neigh.png]]
 
-Detailed class diagrams
+Detailed class diagrams and subset selection components
 ---
 
 As James is mainly focused on subset selection problems, the core module contains specific components for subset selection. The UML diagrams below provide more details about the architecture of the core, including these subset selection components, specific search algorithms, provided stop criteria, etc.
+
+### Subset problems
 
 Subset problems are modelled at an abstract level by assuming that the entities from which a subset is to be selected are each uniquely identified by an integer ID. The problem then comes down to selecting a subset of IDs, where the subset data provides the connection between these IDs and the underlying entities. This data is then used by the objective and constraints to evaluate a given subset solution.
 
@@ -55,7 +57,9 @@ The easiest way to implement a subset problem is to use the predefined `SubsetPr
 
 [[images/uml/core/problems-detailed.png]]
 
-Subset neighbourhoods generate moves that modify the set of selected IDs by adding, deleting or swapping some IDs, which creates a neighbouring subset solution. The basic neighbourhoods provided in the core module always add and/or remove a single ID only:
+### Subset neighbourhoods
+
+Subset neighbourhoods generate moves that modify the set of selected IDs by adding, deleting or swapping some IDs, which creates a neighbouring subset solution. The basic neighbourhoods add and/or remove a single ID only:
 
  - The **SingleSwapNeighbourhood** generates moves that remove an ID from the set of selected IDs and replace it with an other ID. This operation is referred to as a swap. Using this neighbourhood, subset solutions will always remain of the same size.
 
@@ -63,9 +67,25 @@ Subset neighbourhoods generate moves that modify the set of selected IDs by addi
 
 [[images/uml/core/neigh-detailed.png]]
 
-A wide range of algorithms are provided in the core, among which many neighbourhood searches. A brief overview is given here.
+Two advanced, larger neighbourhoods are also provided for fixed size subset selection, which perform multiple swaps in a single move. These larger neighbourhoods might aid in escaping from local optima, but also have a disadvantage: they significantly increase the complexity of finding the best move, when applying searches that generate all moves in every step, and may decrease the probability of obtaining a good neighbour when picking a random move.
 
-### Neighbourhood searches
+ - The **MultiSwapNeighbourhood** generates moves that simultaneously swap 1 up to k IDs.
+   The maximum number of swaps k can be specified when creating the neighbourhood.
+
+ - The **DisjointMultiSwapNeighbourhood** is similar to the previous neighbourhood, with one important
+   difference: it generates moves that always perform a _fixed_ number of k swaps, so that neighbourhoods
+   of different sizes are _disjoint_. This can be an interesting property, for example when applying variable
+   neighbourhood searches.
+
+Note that the number of possible moves quickly becomes very large for increasing full set size and/or selected subset size. For example, when sampling 30 items out of a set of 100 candidates, the number of possible single swaps is merely 2100 (= 30*(100-30)), while there are already more than [a million possibilities](http://www.wolframalpha.com/input/?i=binom%2830%2C2%29*binom%28100-30%2C2%29) when considering all combinations of 2 swaps. Therefore, these advanced neighbourhoods should be used with care for larger problems, especially in combination with searches that generate all moves in every step.
+
+[[images/uml/core/neigh-adv-detailed.png]]
+
+### Algorithms
+
+A wide range of algorithms are provided, among which many neighbourhood searches. A brief overview is given here.
+
+#### Neighbourhood searches
 
 ##### Random Descent
 
@@ -113,7 +133,7 @@ Initially, neighbourhood N<sub>1</sub> is used for shaking, but when the last ru
 
 Variable Neighbourhood Search never terminates internally but continues until a stop criterion is met.
 
-### Other searches
+#### Other searches
 
 ##### Parallel Tempering
 
@@ -148,7 +168,9 @@ The *Basic Parallel Search* algorithm simply runs a (possibly heterogeneous) col
 
 [[images/uml/core/algo-detailed.png]]
 
-Finally, the diagram below shows some more details of the abstract search classes. In addition to the public methods introduced before, some protected utility methods of `Search` and `NeighbourhoodSearch` are also shown here, for example to check whether a solution improves over an other solution, to update the best solution, to evaluate and subsequently either accept or reject a move, etc.
+### Detailed search diagram
+
+Finally, the diagram below shows some more details of the abstract search classes. In addition to the public methods displayed before, some protected utility methods of `Search` and `NeighbourhoodSearch` are also shown here, for example to check whether a solution improves over an other solution, to update the best solution, to evaluate and subsequently either accept or reject a move, etc.
 
 The `searchStep()` method is the only abstract method of a search, which is repeatedly called until the search was requested to stop or comes to its natural end. Every specific algorithm implements it according to the corresponding search strategy. Before every step, `continueSearch()` is called to check wether the search should continue. Some searches might consist of a single step only, and terminate when this step is complete. Other searches might repeatedly perform actions in a series of steps, such as neighbourhood searches which repeatedly modify the current solution.
 
