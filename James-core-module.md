@@ -101,7 +101,7 @@ _(**Note**: not yet implemented in the current snapshot)_
 
 *Reduced Variable Neighbourhood Search* is a VND alternative based on random descent. It iteratively selects a random neighbour using the current neighbourhood N<sub>i</sub> (initially starting with N<sub>1</sub>). If this neighbour is no improvement over the current solution, a new neighbour is sampled using the next neighbourhood; else, the neighbour is accepted and the neighbourhood is reset to N<sub>1</sub>.
 
-If all neighbourhoods have been used, the search cyclically continues with N<sub>1</sub>, until a stop condition is met.
+If all neighbourhoods have been used, RVNS cyclically resets the neighbourhood to N<sub>1</sub>. Therefore, the search never terminates internally and continues until a stop condition is met.
 
 ##### Variable Neighbourhood Search (VNS)
 
@@ -109,7 +109,9 @@ _(**Note**: not yet implemented in the current snapshot)_
 
 *Variable Neighbourhood Search* is based on *Variable Neighbourhood Descent* but introduces an additional *shaking* operation. More precisely, VNS iteratively applies VND until it has arrived in a local optimum where none of the neighbourhoods contain an improvement. Then, the shaking step is applied which picks a random (worse) neighbour, from which the next run of VND is started.
 
-Initially, neighbourhood N<sub>1</sub> is used for shaking, but when the last run of VND did not find a global improvement, it is replaced by neighbourhood N<sub>2</sub>, and so on. If the last VND run did find a new best solution, the shaking neighbourhood is reset to N<sub>1</sub>. Also, when all neighbourhoods have been used for shaking, the search cyclically continues shaking with N<sub>1</sub>, until a stop criterion is met.
+Initially, neighbourhood N<sub>1</sub> is used for shaking, but when the last run of VND did not find a global improvement, it is replaced by neighbourhood N<sub>2</sub>, and so on. If the last VND run did find a new best solution, the shaking neighbourhood is reset to N<sub>1</sub>. Also, when all neighbourhoods have been used for shaking, the search cyclically resets the shaking neighbourhood to N<sub>1</sub>.
+
+Variable Neighbourhood Search never terminates internally but continues until a stop criterion is met.
 
 ### Other searches
 
