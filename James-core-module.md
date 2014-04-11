@@ -111,13 +111,9 @@ The basic *Metropolis Search* implementation in James has a fixed temperature. I
 
 ##### Variable Neighbourhood Descent (VND)
 
-_(**Note**: not yet implemented in the current snapshot)_
-
 *Variable Neighbourhood Descent* is an extension of steepest descent which uses a combination of multiple neighbourhoods N<sub>1</sub>, ..., N<sub>k</sub>. Switching neighbourhoods may allow to escape from local optima. First, a steepest descent is performed using neighbourhood N<sub>1</sub>. When this neighbourhood does no longer contain an improvement, the other neighbourhoods N<sub>2</sub>, ..., N<sub>k</sub> are explored one by one. If this leads to an improvement, the steepest descent algorithm continues using neighbourhood N<sub>1</sub>, starting from the improved solution, else, the search terminates.
 
 ##### Reduced Variable Neighbourhood Search (RVNS)
-
-_(**Note**: not yet implemented in the current snapshot)_
 
 *Reduced Variable Neighbourhood Search* is a VND alternative based on random descent. It iteratively selects a random neighbour using the current neighbourhood N<sub>i</sub> (initially starting with N<sub>1</sub>). If this neighbour is no improvement over the current solution, a new neighbour is sampled using the next neighbourhood; else, the neighbour is accepted and the neighbourhood is reset to N<sub>1</sub>. If all neighbourhoods have been used, RVNS also cyclically resets the neighbourhood to N<sub>1</sub>.
 
