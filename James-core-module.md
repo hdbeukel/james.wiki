@@ -107,7 +107,13 @@ This memory keeps track of recently visited solutions, presence of specific attr
 
 *Metropolis Search* is an extension of random descent, where a neighbour that does not contain an improvement may still be accepted. The probability to accept such neighbour is proportional to the difference of its evaluation compared to that of the current solution and the *temperature* of the search. A high temperature allows a lot of freedom to escape from local optima, while lower temperatures ease convergence towards such local or global optimum.
 
-The basic *Metropolis Search* implementation in James has a fixed temperature. It may therefore not be very useful on its own, but it is for example used by the more advanced *Parallel Tempering* algorithm.
+The basic *Metropolis Search* implementation in James has a fixed temperature. It may therefore not be very useful on its own, but it is for example used by the more advanced *Parallel Tempering* algorithm introduced below.
+
+##### Parallel Tempering
+
+*Parallel Tempering* (also referred to as *Replica Exchange Monte Carlo* or *REMC*) is an advanced algorithm that combines several Metropolis searches with different temperatures. Each of these subsearches repeatedly apply a series of moves on a separate solution, where the global best solution is tracked by the main search.
+
+Between consecutive runs of the Metropolis subsearches, solutions may be swapped between them, to push the most promising solutions towards the searches with the lowest temperatures, for the sake of convergence. On the other hand, *bad* solutions are shifted to *hot* replicas, where they can be freely modified in an attempt to find further improvements.
 
 ##### Variable Neighbourhood Descent (VND)
 
@@ -130,12 +136,6 @@ Initially, neighbourhood N<sub>1</sub> is used for shaking, but when the last ru
 Variable Neighbourhood Search never terminates internally but continues until a stop criterion is met.
 
 #### Other searches
-
-##### Parallel Tempering
-
-*Parallel Tempering* (also referred to as *Replica Exchange Monte Carlo* or *REMC*) is an advanced algorithm that combines several Metropolis searches with different temperatures. Each of these subsearches repeatedly apply a series of moves on a separate solution, where the global best solution is tracked by the main search.
-
-Between consecutive runs of the Metropolis subsearches, solutions may be swapped between them, to push the most promising solutions towards the searches with the lowest temperatures, for the sake of convergence. On the other hand, *bad* solutions are shifted to *hot* replicas, where they can be freely modified in an attempt to find further improvements.
 
 ##### Random Search
 
