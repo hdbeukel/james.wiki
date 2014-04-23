@@ -127,11 +127,13 @@ Reduced variable neighbourhood search never terminates internally but continues 
 
 ##### Variable Neighbourhood Search (VNS)
 
-_(**Note**: not yet implemented in the current snapshot)_
+*Variable Neighbourhood Search* is a more advanced multi neighbourhood algorithm compared to VND and RVNS. It applies a combination of a series of neighbourhoods for random *shaking* and an arbitrary other neighbourhood search algorithm to modify solutions obtained by shaking, in an attempt to find a global improvement. The latter algorithm is applied as a black box. More precisely, given a series of n<sub>s</sub> shaking neighbourhoods N<sub>i</sub>, i=0,...,n<sub>s</sub>-1 and an arbitrary neighbourhood search A, each step of VNS consists of:
 
-*Variable Neighbourhood Search* is based on *Variable Neighbourhood Descent* but introduces an additional *shaking* operation. More precisely, VNS iteratively applies VND until it has arrived in a local optimum where none of the neighbourhoods contain an improvement. Then, the shaking step is applied which picks a random (worse) neighbour, from which the next run of VND is started.
+ 1. **Shaking**: sample a random neighbour x' of the current solution x, using shaking neighbourhood N<sub>s</sub> (initially, s = 0).
+ 2. **Modification**: apply A with x' as initial solution to obtain x'' (best solution found by A).
+ 3. **Acceptance**: if x'' is an improvement over x, it is accepted as the new current solution and s is reset to 0. Else, x remains the current solution and s is increased by one (cyclically), so that the next shaking neighbourhood will be used in the next step.
 
-Initially, neighbourhood N<sub>1</sub> is used for shaking, but when the last run of VND did not find a global improvement, it is replaced by neighbourhood N<sub>2</sub>, and so on. If the last VND run did find a new best solution, the shaking neighbourhood is reset to N<sub>1</sub>. Also, when all neighbourhoods have been used for shaking, the search cyclically resets the shaking neighbourhood to N<sub>1</sub>.
+By default, VNS applies variable neighbourhood descent (VND) as modification algorithm A, possibly with a different list of neighbourhoods. Alternatively, a custom neighbourhood search may be applied for this purpose.
 
 Variable Neighbourhood Search never terminates internally but continues until a stop criterion is met.
 
