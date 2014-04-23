@@ -127,7 +127,7 @@ Reduced variable neighbourhood search never terminates internally but continues 
 
 ##### Variable Neighbourhood Search (VNS)
 
-*Variable Neighbourhood Search* is a more advanced multi neighbourhood algorithm compared to VND and RVNS. It applies a combination of a series of neighbourhoods for random *shaking* and an arbitrary other neighbourhood search algorithm to modify solutions obtained by shaking, in an attempt to find a global improvement. The latter algorithm is applied as a black box. More precisely, given a series of n<sub>s</sub> shaking neighbourhoods N<sub>i</sub>, i=0,...,n<sub>s</sub>-1 and an arbitrary neighbourhood search A, each step of VNS consists of:
+*Variable Neighbourhood Search* is a more advanced multi neighbourhood algorithm compared to VND and RVNS. It applies a combination of neighbourhoods for random *shaking* and an arbitrary other neighbourhood search algorithm to modify solutions after shaking, in an attempt to find a global improvement. The latter algorithm is applied as a black box. More precisely, given a series of shaking neighbourhoods N<sub>i</sub> and an arbitrary neighbourhood search A, each step of VNS consists of:
 
  1. **Shaking**: sample a random neighbour x' of the current solution x, using shaking neighbourhood N<sub>s</sub> (initially, s = 0).
  2. **Modification**: apply A with x' as initial solution to obtain x'' (best solution found by A).
