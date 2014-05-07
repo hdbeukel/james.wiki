@@ -153,10 +153,10 @@ Traversing the entire solution space is of course very problem specific, so the 
 
 _(**Note**: not yet implemented in the current snapshot)_
 
-*LR Subset Search* is a specific metaheuristic for subset selection. It has two parameters L ≥ 0 and R ≥ 0, with L ≠ R, and its precise execution depends on whether L > R or R > L:
+*LR Subset Search* is a specific greedy heuristic for subset selection. It has two parameters L ≥ 0 and R ≥ 0, with L ≠ R, and its precise execution depends on whether L > R or R > L:
  
- - L > R: the search starts with an empty selection and iteratively performs the best L additions followed by the best R removals. The subset size will *increase* while the search progresses.
- - R > L: all items are initially selected and the search iteratively performs the best R removals followed by the best L additions. The subset size will *decrease* while the search progresses.
+ - **L > R**: the search starts with an empty selection and iteratively performs the best L additions followed by the best R removals. The subset size will *increase* while the search progresses.
+ - **R > L**: all items are initially selected and the search iteratively performs the best R removals followed by the best L additions. The subset size will *decrease* while the search progresses.
  
 When small subsets are desired, it is advised to set L > R to avoid long runtimes, while setting R > L is most suited for sampling large subsets.
 
