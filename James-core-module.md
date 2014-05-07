@@ -99,7 +99,7 @@ A wide range of algorithms are provided, among which many neighbourhood searches
 
 _(**Note**: not yet implemented in the current snapshot)_
 
-*Tabu Search* is based on steepest descent but does not require that an improvement is made in every step, so that the best neighbour of the current solution is always accepted. This may allow the search to escape from local maxima. To avoid revisiting the same solutions over and over again (i.e. traversing cycles in the solution space) the neighbourhood and/or objective function are modified based on a tabu memory.
+*Tabu Search* is based on steepest descent but does not require that an improvement is made in every step; the best neighbour of the current solution is always accepted. This may allow the search to escape from a local optimum. To avoid that the same solutions are repeatedly revisited (i.e. traversing cycles in the solution space) the neighbourhood and/or objective function are modified based on a tabu memory.
 
 This memory keeps track of recently visited solutions, presence of specific attributes in these solutions, the frequency of occurrence of these attributes and/or recently/frequently applied moves. Based on this memory -- either *short-term*, *long-term* or a combination of both -- specific solutions are removed from the neighbourhood, or are penalized in terms of their evaluation, to favour unvisited regions which may contain new improvements.
 
@@ -127,13 +127,13 @@ Reduced variable neighbourhood search never terminates internally but continues 
 
 ##### Variable Neighbourhood Search (VNS)
 
-*Variable Neighbourhood Search* is a more advanced multi neighbourhood algorithm compared to VND and RVNS. It applies a combination of neighbourhoods for random *shaking* and an arbitrary other neighbourhood search to modify solutions after shaking, in an attempt to find a global improvement. The latter algorithm is applied as a black box. More precisely, given a series of shaking neighbourhoods N<sub>i</sub> and an arbitrary neighbourhood search A, each step of VNS consists of:
+*Variable Neighbourhood Search* is a more advanced multi neighbourhood search compared to VND and RVNS. It applies a combination of neighbourhoods for random *shaking* and an arbitrary other local search to modify solutions after shaking, in an attempt to find a global improvement. The local search algorithm is applied as a black box. More precisely, given a series of shaking neighbourhoods N<sub>i</sub> and an arbitrary local search L, each step of VNS consists of:
 
  1. **Shaking**: sample a random neighbour x' of the current solution x, using shaking neighbourhood N<sub>s</sub> (initially, s = 0).
- 2. **Modification**: apply A with x' as initial solution to obtain x'' (best solution found by A).
+ 2. **Local search**: apply L with x' as initial solution to obtain x'' (best solution found by L).
  3. **Acceptance**: if x'' is an improvement over x, it is accepted as the new current solution and s is reset to 0. Else, x remains the current solution and s is increased by one (cyclically), so that the next shaking neighbourhood will be used in the next step.
 
-By default, VNS applies variable neighbourhood descent (VND) as modification algorithm A, possibly with a different list of neighbourhoods. Alternatively, a custom neighbourhood search may be applied for this purpose.
+By default, VNS applies variable neighbourhood descent (VND) as local search algorithm L, with a distinct list of neighbourhoods. Alternatively, a custom local search may be applied for this purpose.
 
 Variable Neighbourhood Search never terminates internally but continues until a stop criterion is met.
 
