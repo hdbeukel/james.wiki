@@ -145,6 +145,12 @@ This memory keeps track of recently visited solutions, presence of specific attr
 
 The basic *Metropolis Search* implementation in James has a fixed temperature. It may therefore not be very useful on its own, but it is for example used by the more advanced *Parallel Tempering* algorithm (see below). Also, it can provide insights in the performance of different temperatures.
 
+##### Parallel Tempering
+
+*Parallel Tempering* (also referred to as *Replica Exchange Monte Carlo* or *REMC*) is an advanced local search algorithm that  runs several Metropolis searches with different temperatures, in separate threads. Each of these subsearches repeatedly apply a series of moves on a private solution, where the global best solution found by any replica is tracked by the main search. If a custom initial solution is set for the parallel tempering algorithm, this same initial solution is used by all replicas. Else, every replica starts with a distinct randomly generated initial solution.
+
+Between consecutive runs of the Metropolis subsearches, solutions may be swapped between them, to push the most promising solutions towards the searches with the lowest temperatures, for the sake of convergence. On the other hand, inferior solutions are shifted to hot replicas, where they can be more extensively modified in an attempt to find further improvements. In this way, the hot replicas continuously provide new seeds for the cooler replicas.
+
 ##### Variable Neighbourhood Descent (VND)
 
 *Variable Neighbourhood Descent* is an extension of steepest descent which uses a combination of multiple neighbourhoods N<sub>1</sub>, ..., N<sub>k</sub>. Switching neighbourhoods may allow to escape from local optima. First, a steepest descent is performed using neighbourhood N<sub>1</sub>. When this neighbourhood does no longer contain an improvement, the other neighbourhoods N<sub>2</sub>, ..., N<sub>k</sub> are explored one by one. If this leads to an improvement, the steepest descent algorithm continues using neighbourhood N<sub>1</sub>, starting from the improved solution, else, the search terminates.
@@ -168,12 +174,6 @@ By default, VNS applies variable neighbourhood descent (VND) as local search alg
 Variable Neighbourhood Search never terminates internally but continues until a stop criterion is met.
 
 #### Other local searches
-
-##### Parallel Tempering
-
-*Parallel Tempering* (also referred to as *Replica Exchange Monte Carlo* or *REMC*) is an advanced local search algorithm that  runs several Metropolis searches with different temperatures, in separate threads. Each of these subsearches repeatedly apply a series of moves on a private solution, where the global best solution found by any replica is tracked by the main search. If a custom initial solution is set for the parallel tempering algorithm, this same initial solution is used by all replicas. Else, every replica starts with a distinct randomly generated initial solution.
-
-Between consecutive runs of the Metropolis subsearches, solutions may be swapped between them, to push the most promising solutions towards the searches with the lowest temperatures, for the sake of convergence. On the other hand, inferior solutions are shifted to hot replicas, where they can be more extensively modified in an attempt to find further improvements. In this way, the hot replicas continuously provide new seeds for the cooler replicas.
 
 ##### Piped Local Search
 
