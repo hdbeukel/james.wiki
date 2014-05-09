@@ -147,7 +147,7 @@ The basic *Metropolis Search* implementation in James has a fixed temperature. I
 
 ##### Parallel Tempering
 
-*Parallel Tempering* (also referred to as *Replica Exchange Monte Carlo* or *REMC*) is an advanced local search algorithm that  runs several Metropolis searches with different temperatures, in separate threads. Each of these subsearches repeatedly apply a series of moves on a private solution, where the global best solution found by any replica is tracked by the main search. If a custom initial solution is set for the parallel tempering algorithm, this same initial solution is used by all replicas. Else, every replica starts with a distinct randomly generated initial solution.
+*Parallel Tempering* (also referred to as *Replica Exchange Monte Carlo* or *REMC*) is an advanced neighbourhood search that runs several Metropolis searches with different temperatures, in separate threads. Each of these subsearches repeatedly apply a series of moves on a private solution, where the global best solution found by any replica is tracked by the main search. If a custom initial solution is set for the parallel tempering algorithm, this same initial solution is used by all replicas. Else, every replica starts with a distinct randomly generated initial solution.
 
 Between consecutive runs of the Metropolis subsearches, solutions may be swapped between them, to push the most promising solutions towards the searches with the lowest temperatures, for the sake of convergence. On the other hand, inferior solutions are shifted to hot replicas, where they can be more extensively modified in an attempt to find further improvements. In this way, the hot replicas continuously provide new seeds for the cooler replicas.
 
