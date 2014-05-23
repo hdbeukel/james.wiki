@@ -202,7 +202,9 @@ _(**Note**: not yet implemented in the current snapshot)_
  - **L > R:** the search starts with an empty selection and iteratively performs the best L additions followed by the best R removals. The subset size will *increase* while the search progresses.
  - **R > L:** all items are initially selected and the search iteratively performs the best R removals followed by the best L additions. The subset size will *decrease* while the search progresses.
  
-When small subsets are desired, it is advised to set L > R to avoid long runtimes, while setting R > L is most suited for sampling large subsets.
+When small subsets are desired, it is advised to set L > R because then the desired size is more quickly reached when starting from an empty subset, while setting R > L is most suited for sampling large subsets (larger than half of the entire set). Alternatively, a custom initial solution can be specified before starting the search.
+
+The search terminates as soon as the entire valid subset size range has been explored.
 
 ##### Basic Parallel Search
 
