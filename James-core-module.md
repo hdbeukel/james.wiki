@@ -1,4 +1,10 @@
-Detailed information about the architecture of the James core module is provided here, including several UML diagrams.
+Detailed information about the architecture of the James core module is provided here, including several UML diagrams:
+
+ - [Overview](#overview)
+ - [Problems, searches and neighbourhoods](#problems-searches-and-neighbourhoods)
+ - [Detailed search components](#detailed-search-components)
+ - [Subset selection](#subset-selection)
+ - [Algorithms](#algorithms)
 
 Overview
 --------
@@ -209,7 +215,6 @@ The search terminates as soon as the entire valid subset size range has been exp
 ##### Basic Parallel Search
 
 The *Basic Parallel Search* algorithm runs a (possibly heterogeneous) collection of other searches in separate threads and keeps track of the global best solution found by any subsearch. It provides an easy way to create a parallel hybrid search, for example containing different algorithms or multiple instances of the same local search with different initial solutions (multi-start). On multicore machines (with a sufficient amount of cores), algorithms will be executed in parallel.
-
 
 
 
