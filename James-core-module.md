@@ -38,7 +38,7 @@ When using `ProblemWithData`, the data is separated from the objective and the c
 
  - **Penalizing constraints** do not immediately reject solutions, but assign a penalty to their evaluation computed by the objective function, where the precise penalty is usually designed to reflect the severeness of the violation. Solutions which are closer to satisfaction will then be favoured over solutions which violate the constraints more severely. No penalty is assigned to solutions satisfying the constraints.
 
-Every problem has a corresponding solution type, which is required to extend the abstract class `Solution`. This class specifies three abstract methods used to detect equal solutions, to compute
+Every problem has a corresponding solution type, which is required to extend the abstract class `Solution`. This class specifies three abstract methods used to detect equality of solutions, to compute
 corresponding hash codes and to copy solutions. The methods `equals(Object)` and `hashCode()` have
 been overridden to call `isSameSolution(Solution)` and `computeHashCode()`, respectively. In this way,
 it is imposed that all solution types implement a value-based equality check with corresponding hash
