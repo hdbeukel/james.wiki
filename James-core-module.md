@@ -211,8 +211,6 @@ Traversing the entire solution space is of course very problem specific, so the 
 
 ##### LR Subset Search
 
-_(**Note**: not yet implemented in the current snapshot)_
-
 *LR Subset Search* is a specific heuristics for subset selection. It has two parameters L ≥ 0 and R ≥ 0, with L ≠ R, and its precise execution depends on whether L > R or R > L:
  
  - **L > R:** the search starts with an empty selection and iteratively performs the best L additions followed by the best R removals. The subset size will *increase* while the search progresses.
