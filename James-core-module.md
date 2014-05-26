@@ -9,6 +9,8 @@ Detailed information about the architecture of the James core module is provided
 Overview
 --------
 
+_[(Back to top)](#)_
+
 The diagram below presents an overview of the key components of the James framework and their interactions.
 
 [[images/uml/core/overview.png]]
@@ -23,6 +25,8 @@ A search can have one or more stop criteria that request the search to terminate
 
 Problems, searches and neighbourhoods
 -------------------------------------
+
+_[(Back to top)](#)_
 
 The core module of James consists of two major packages containing components related to problem specification and search implementation, respectively, which are both further subdivided in smaller packages.
 
@@ -55,6 +59,8 @@ A neighbourhood search uses one or more neighbourhoods to generate moves that ar
 Detailed search components
 --------------------------
 
+_[(Back to top)](#)_
+
 The UML diagram below shows some more details of the abstract search classes. In addition to the public methods introduced before, some protected utility methods of `Search`, `LocalSearch` and `NeighbourhoodSearch` are also shown here. These can be called from within the search implementation, for example to check whether a solution improves over an other solution, to update the best solution, to evaluate and subsequently either accept or reject a move, etc.
 
 The protected methods `searchStarted()`, `searchStopped()` and `searchDisposed()` may be overriden to provide custom initialization and finalization before and after a search run, and to release all resources when a search has been diposed, respectively.
@@ -75,6 +81,8 @@ Note that the metadata used for these stop criteria applies to the current run o
 
 Subset selection
 ----------------
+
+_[(Back to top)](#)_
 
 As James is mainly focused on subset selection problems, the core module contains specific components for subset selection. These are introduced here.
 
@@ -122,6 +130,8 @@ Of course, it is not always possible (or desired) to use one of the available ge
 
 Algorithms
 ----------
+
+_[(Back to top)](#)_
 
 A wide range of generic algorithms are provided in the James framework, among which many neighbourhood searches. A brief overview is given here.
 
@@ -215,7 +225,6 @@ The search terminates as soon as the entire valid subset size range has been exp
 ##### Basic Parallel Search
 
 The *Basic Parallel Search* algorithm runs a (possibly heterogeneous) collection of other searches in separate threads and keeps track of the global best solution found by any subsearch. It provides an easy way to create a parallel hybrid search, for example containing different algorithms or multiple instances of the same local search with different initial solutions (multi-start). On multicore machines (with a sufficient amount of cores), algorithms will be executed in parallel.
-
 
 
 
