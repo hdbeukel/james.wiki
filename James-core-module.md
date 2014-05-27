@@ -164,9 +164,10 @@ A wide range of generic algorithms are provided in the James framework, among wh
 
 _(**Note**: not yet implemented in the current snapshot)_
 
-*Tabu Search* is based on steepest descent but does not require that an improvement is made in every step, so that the best neighbour of the current solution is always accepted. This may allow the search to escape from local maxima. To avoid revisiting the same solutions over and over again (i.e. traversing cycles in the solution space) the neighbourhood and/or objective function are modified based on a tabu memory.
+*Tabu Search* is based on steepest descent but does not require that an improvement is made in every step, so that the best neighbour of the current solution is always accepted. This may allow the search to escape from local maxima. To avoid repeatedly revisiting the same solutions, i.e. traversing cycles in the solution space, the neighbourhood is dynamically modified using a tabu memory.
 
-This memory keeps track of recently visited solutions, presence of specific attributes in these solutions, the frequency of occurrence of these attributes and/or recently/frequently applied moves. Based on this memory -- either *short-term*, *long-term* or a combination of both -- specific solutions are removed from the neighbourhood, or are penalized in terms of their evaluation, to favour unvisited regions which may contain new improvements.
+This memory keeps track of recently visited solutions, presence of specific features in these solutions
+and/or recently modified features (recently applied moves). Based on this memory, specific solutions are removed from the neighbourhood to favour unvisited regions which may contain new improvements.
 
 ##### Metropolis Search
 
