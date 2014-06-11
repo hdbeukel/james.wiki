@@ -12,7 +12,7 @@ A detailed description of the components and architecture of the James framework
 Search lifecycle
 ---
 
-Detailed information about the lifecycle of a search is available [here](Search-lifecycle). It explains the different search statuses and the transitions between them.
+Detailed information about the lifecycle of a search is available [here](Search-lifecycle), explaining the different search statuses and the transitions between them.
 
 Javadoc API
 ---
