@@ -146,94 +146,9 @@ Algorithms
 
 _[(Back to top)](#)_
 
-A wide range of generic algorithms are provided in the James framework, among which many neighbourhood searches. A brief overview is given here.
+A wide range of generic optimization algorithms are provided in the James framework, among which many neighbourhood searches. For a description of all available algorithms, we refer to the [James website](http://www.jamesframework.org/docs/#algorithms).
 
 [[images/uml/core/algo-detailed.png]]
-
-#### Neighbourhood searches
-
-##### Random Descent
-
-*Random Descent* is the most basic neighbourhood search, which iteratively picks a random neighbour and accepts it if and only if it is better than the current solution. Random descent does not termintae internally, so a stop criterion should be provided.
-
-##### Steepest Descent (hill climbing)
-
-*Steepest Descent* is similar to random descent, with the only difference that the best neighbour is always selected instead of a random neighbour, as long as an improvement is obtained. When no more improvement is found, the search stops.
-
-##### Tabu Search
-
-*Tabu Search* is based on steepest descent but does not require that an improvement is made in every step. The best (non tabu) neighbour of the current solution is always accepted as the new current solution. This may allow the search to escape from local maxima. To avoid repeatedly revisiting the same solutions, i.e. traversing cycles in the solution space, the neighbourhood is dynamically modified using a tabu memory. This memory keeps track of recently visited solutions, presence of specific features in these solutions and/or recently modified features (recently applied moves). Based on this memory, specific solutions are declared tabu and are removed from the neighbourhood to favour unvisited regions which may contain new improvements.
-
-##### Metropolis Search
-
-*Metropolis Search* is an extension of random descent, where a neighbour that does not contain an improvement may still be accepted. The probability to accept such neighbour is proportional to (1) the difference of its evaluation compared to that of the current solution and (2) the *temperature* of the search. Higher temperatures yields higher probabilities to accept inferior moves. Thus, a high temperature allows a lot of freedom to escape from local optima, while lower temperatures ease convergence towards a local or global optimum.
-
-The basic *Metropolis Search* implementation in James has a fixed temperature. It may therefore not be very useful on its own, but it is for example used by the more advanced *Parallel Tempering* algorithm (see below). Also, it can provide insights in the performance of different temperatures.
-
-##### Parallel Tempering
-
-*Parallel Tempering* (also referred to as *Replica Exchange Monte Carlo* or *REMC*) is an advanced neighbourhood search that runs several Metropolis searches with different temperatures, in separate threads. Each of these subsearches repeatedly apply a series of moves on a private solution, where the global best solution found by any replica is tracked by the main search. If a custom initial solution is set for the parallel tempering algorithm, this same initial solution is used by all replicas. Else, every replica starts with a distinct randomly generated initial solution.
-
-Between consecutive runs of the Metropolis subsearches, solutions may be swapped between them, to push the most promising solutions towards the searches with the lowest temperatures, for the sake of convergence. On the other hand, inferior solutions are shifted to hot replicas, where they can be more extensively modified in an attempt to find further improvements. In this way, the hot replicas continuously provide new seeds for the cooler replicas.
-
-##### Variable Neighbourhood Descent (VND)
-
-*Variable Neighbourhood Descent* is an extension of steepest descent which uses a combination of multiple neighbourhoods N<sub>1</sub>, ..., N<sub>k</sub>. Switching neighbourhoods may allow to escape from local optima. First, a steepest descent is performed using neighbourhood N<sub>1</sub>. When this neighbourhood does no longer contain an improvement, the other neighbourhoods N<sub>2</sub>, ..., N<sub>k</sub> are explored one by one. If this leads to an improvement, the steepest descent algorithm continues using neighbourhood N<sub>1</sub>, starting from the improved solution, else, the search terminates.
-
-##### Reduced Variable Neighbourhood Search (RVNS)
-
-*Reduced Variable Neighbourhood Search* is a VND alternative based on random descent. It iteratively selects a random neighbour using the current neighbourhood N<sub>i</sub> (initially starting with N<sub>1</sub>). If this neighbour is no improvement over the current solution, a new neighbour is sampled using the next neighbourhood; else, the neighbour is accepted and the neighbourhood is reset to N<sub>1</sub>. By default, if all neighbourhoods have been explored from the current solution, RVNS cyclically continues with neighbourhood N<sub>1</sub> because it may not yet have been fully explored. If desired, this cycling can be disabled, in which case the search terminates when all neighbourhoods have been explored without success from the current solution.
-
-Except when neighbourhood cycling is disabled, reduced variable neighbourhood search never terminates internally but continues until a stop condition is met.
-
-##### Variable Neighbourhood Search (VNS)
-
-*Variable Neighbourhood Search* is a more advanced multi neighbourhood search compared to VND and RVNS. It applies a combination of neighbourhoods for random *shaking* and an arbitrary other local search to modify solutions after shaking, in an attempt to find a global improvement. The local search algorithm is applied as a black box. More precisely, given a series of shaking neighbourhoods N<sub>1</sub>, ..., N<sub>s</sub> and an arbitrary local search L, each step of VNS consists of:
-
- 1. **Shaking**: sample a random neighbour x' of the current solution x, using shaking neighbourhood N<sub>i</sub> (initially, i = 1).
- 2. **Local search**: apply L with x' as initial solution to obtain x'' (best solution found by L).
- 3. **Acceptance**: if x'' is an improvement over x, it is accepted as the new current solution and i is reset to 1. Else, x remains the current solution and i is increased by one (cyclically), so that the next shaking neighbourhood will be used in the next step.
-
-By default, VNS applies variable neighbourhood descent (VND) as local search algorithm L, with a distinct list of neighbourhoods. Alternatively, a custom local search may be applied for this purpose.
-
-Variable Neighbourhood Search never terminates internally but continues until a stop criterion is met.
-
-#### Other local searches
-
-##### Piped Local Search
-
-A *Piped Local Search* consists of a composition of a series of other local searches S<sub>1</sub>, ..., S<sub>n</sub>. These local searches are consecutively executed in a pipeline where the best solution found by search S<sub>i</sub>, 1 &le; i < n, is used as initial solution for the next search S<sub>i+1</sub>. The initial solution of search S<sub>1</sub> corresponds to the initial solution that has been set for the piped local search; if none is set, a random initial solution is generated for S<sub>1</sub>. The best solution obtained after applying each local search in the pipeline is eventually returned as the global best solution.
-
-Note that this is a _single step_ search, meaning that execution of the entire pipeline is considered to be one step of the global algorithm, and that the piped search terminates when this step has completed. Moreover, a piped local search can only be started once. After its single step has completed, the search will automatically dispose itself together with all contained local searches, so that it can not be restarted.
-
-#### General searches
-
-##### Random Search
-
-*Random Search* iteratively samples a random solution and checks whether a new best solution has been found. It is a very basic algorithm and can for example be used for comparison with other searches, to assess whether they are able to find better results.
-
-##### Exhaustive Search
-
-*Exhaustive Search* traverses the entire solution space, evaluating and validating every possible solution and selecting the best one. This algorithm *__guarantees__* to find the best solution, but soon becomes infeasible for many problems of realistic size. However, it may be useful for problems with a reasonably small solution space.
-
-Traversing the entire solution space is of course very problem specific, so the exhaustive search algorithm uses a custom solution iterator for this purpose. To apply exhaustive search, such solution iterator must be provided for the considered problem. The exhaustive search algorithm will consider all solutions generated by this solution iterator.
-
-##### LR Subset Search
-
-*LR Subset Search* is a specific heuristics for subset selection. It has two parameters L ≥ 0 and R ≥ 0, with L ≠ R, and its precise execution depends on whether L > R or R > L:
- 
- - **L > R:** the search starts with an empty selection and iteratively performs the best L additions followed by the best R removals. The subset size will *increase* while the search progresses.
- - **R > L:** all items are initially selected and the search iteratively performs the best R removals followed by the best L additions. The subset size will *decrease* while the search progresses.
- 
-When small subsets are desired, it is advised to set L > R because then the desired size is more quickly reached when starting from an empty subset, while setting R > L is most suited for sampling large subsets (larger than half of the entire set). Alternatively, a custom initial solution can be specified before starting the search.
-
-The search terminates as soon as the entire valid subset size range has been explored.
-
-##### Basic Parallel Search
-
-The *Basic Parallel Search* algorithm runs a (possibly heterogeneous) collection of other searches in separate threads and keeps track of the global best solution found by any subsearch. It provides an easy way to create a parallel hybrid search, for example containing different algorithms or multiple instances of the same local search with different initial solutions (multi-start). On multicore machines (with a sufficient amount of cores), algorithms will be executed in parallel.
-
-
 
 
 
