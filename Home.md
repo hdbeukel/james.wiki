@@ -17,11 +17,10 @@ Detailed information about the lifecycle of a search is available [here](Search-
 Javadoc API
 ---
 
-The API of the current development snapshots is available at the James website:
+A fully specified API is available at the James website:
 
- - [James core API](http://www.jamesframework.org/api/core/index.html)
- - [James extensions API](http://www.jamesframework.org/api/ext/index.html)
+ - [James core API (0.1-SNAPSHOT)](http://www.jamesframework.org/api/core/snapshot)
+ - [James extensions API (0.1-SNAPSHOT)](http://www.jamesframework.org/api/ext/snapshot)
 
-Note that these snapshots may change without notice until a first stable version is released.
-
+Note that these snapshot APIs may change without notice until a first stable version is released.
 
