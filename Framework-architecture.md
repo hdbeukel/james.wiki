@@ -1,4 +1,4 @@
-Detailed information about the architecture of the James core module is provided here, including several UML diagrams:
+Detailed information about the architecture of the James framework is provided here, including several UML diagrams:
 
  - [Overview](#overview)
  - [Problems, searches and neighbourhoods](#problems-searches-and-neighbourhoods)
