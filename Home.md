@@ -4,7 +4,7 @@ Developer documentation is posted here in addition to the user documentation fou
 
 Framework architecture
 ---
-A detailed description of the architecture of the James framework can be found [here](James-core-module) (including UML diagrams).
+A detailed description of the architecture of the James framework can be found [here](Framework-architecture) (including UML diagrams).
 
 Search lifecycle
 ---
