@@ -1,21 +1,17 @@
 Welcome to the James wiki!
 
-Developer documentation is posted here, in addition to the user documentation found at www.jamesframework.org.
+Developer documentation is posted here in addition to the user documentation found at www.jamesframework.org.
 
-Components and architecture
+Framework architecture
 ---
-A detailed description of the components and architecture of the James framework, including UML diagrams, can be found here:
-
- - [James core module](James-core-module)
- - [James extensions module](James-extensions-module)
+A detailed description of the architecture of the James framework can be found [here](James-core-module) (including UML diagrams).
 
 Search lifecycle
 ---
 
-Detailed information about the lifecycle of a search is available [here](Search-lifecycle), explaining the different search statuses and the transitions between them.
+More information about the lifecycle of a search is available [here](Search-lifecycle). It carefully explains the different search statuses and the transitions between them.
 
 Javadoc API
 ---
 
-A fully specified API is available at the [James website](http://www.jamesframework.org/docs/#api).
-
+A fully specified API is provided at the [James website](http://www.jamesframework.org/docs/#api).
