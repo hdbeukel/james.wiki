@@ -1,4 +1,4 @@
-_(Version 0.2: under construction)_
+___(Version 0.2: under construction)___
 
 Welcome to the James wiki!
 
