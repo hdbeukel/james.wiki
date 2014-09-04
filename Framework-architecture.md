@@ -13,7 +13,7 @@ _[(Back to top)](#)_
 
 The diagram below presents an overview of the key components of the James framework and their interactions.
 
-[[images/uml/core/overview.png]]
+![](http://www.jamesframework.org/images/wiki/uml/core/overview.svg)
 
 A `Search` is responsible for solving a given `Problem`, with a specific solution type. This solution type is specified using Java generics, as a parameter `SolutionType`. The search will (attempt to) construct a solution of this type to solve the problem, while the problem itself is responsible for evaluating and validating solutions, and generating random solutions. The problem also indicates whether evaluations are to be maximized or minimized. There is a clear separation between concepts used for problem specification (left side of the diagram) and search implementation (right side). In general, the search _only talks_ to the `Problem` interface and the precise problem specification is hidden behind this interface.
 
