@@ -15,5 +15,3 @@ Javadoc API
 ---
 
 A fully specified API is provided at the [James website](http://www.jamesframework.org/docs/#api).
-
-![](http://www.jamesframework.org/images/wiki/test.svg)
