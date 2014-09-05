@@ -15,11 +15,11 @@ The diagram below presents an overview of the key components of the James framew
 
 ![](http://www.jamesframework.org/images/wiki/uml/core/overview.svg)
 
-A `Search` is responsible for solving a given `Problem`, with a specific solution type. This solution type is specified using Java generics, as a parameter `SolutionType`. The search will (attempt to) construct a solution of this type to solve the problem, while the problem itself is responsible for evaluating and validating solutions, and generating random solutions. The problem also indicates whether evaluations are to be maximized or minimized. There is a clear separation between concepts used for problem specification (left side of the diagram) and search implementation (right side). In general, the search _only talks_ to the `Problem` interface and the precise problem specification is hidden behind this interface.
+A `Search` is responsible for solving a given `Problem` with a specific solution type. The search attempts to construct a good solution of this type, where the problem is responsible for evaluating and validating solutions and for generating random solutions (if possible). The problem also indicates whether evaluations are to be maximized or minimized. There is a clear separation between problem specification (left side of the diagram) and search implementation components (right side). In general, the search _only talks_ to the `Problem` interface and the precise problem specification is hidden behind this interface.
 
-A useful abstraction is provided by `ProblemWithData`, which divides the problem into the underlying data, an objective and possibly some constraints. This class is parameterized on both the solution type and data type. Any custom data type can be defined and used for a specific problem, in combination with an objective that evaluates solutions, given this data, and possibly some constraints that validate solutions, again using the same data.
+A generic `AbstractProblem` is provided which separates data from the objective and constraints (if any). It is parameterized on both the solution and data type. Any custom data type can be used for a specific problem, in combination with an objective and possibly some constraints that evaluate and validate solutions given the data.
 
-The `LocalSearch` class models abstract local search algorithms, a subset of all searches, that start with a given initial solution and modify this solution in an attempt to improve it. The initial solution is often randomly generated. One possible way to modify the current solution is to repeatedly transform it into a similar, neighbouring solution. This family of algorithms is represented by the `NeighbourhoodSearch` class, which is a subset of all local searches. A neighbourhood search uses one or more neighbourhoods to generate moves that are applied to the current solution. Many metaheuristics such as random descent, steepest descent, tabu search, variable neighbourhood search, etc. belong to this family of neighbourhood searches.
+A `LocalSearch` is a specific type of search that starts with a given initial solution and somehow modifies this solution in an attempt to improve it. By default, the initial solution is randomly generated. One possible way to modify the current solution is to repeatedly transform it into a similar, neighbouring solution. Such `NeighbourhoodSearch` uses one or more generic neighbourhoods that generate moves to be applied to the current solution, where any neighbourhood that is compatible with the solution type of the problem can be plugged in. Many metaheuristics such as random descent, steepest descent, tabu search, variable neighbourhood search, etc. belong to this class of neighbourhood searches. Of course, the chosen neighbourhood strongly determines the search behaviour.
 
 A search can have one or more stop criteria that request the search to terminate when a certain condition is met (e.g. maximum runtime, maximum number of steps, etc.) if the search did not come to its natural end before that time. Many neighbourhood searches never terminate internally, so that they fully rely on stop criteria for termination. Finally, a search may have several listeners which are informed when certain events occur, e.g. when the search is started and stopped, or whenever a new best solution has been found.
 
@@ -28,9 +28,15 @@ Problems, searches and neighbourhoods
 
 _[(Back to top)](#)_
 
-The core module of James consists of two major packages containing components related to problem specification and search implementation, respectively, which are both further subdivided in smaller packages.
+The core module contains two major packages with components related to problem specification and search implementation, respectively.
 
-The key components of the problems package are shown in the diagram below: the general `Problem` interface, the abstract class `ProblemWithData`, and interfaces of objectives and constraints. The `DataType` is not confined in any way, as this is of course very problem specific; therefore any object can be used to model the data, in combination with objectives and constraints that handle this type of data.
+### Problem specification
+
+The key components of the problems package are shown in the diagram below: the top-level `Problem` interface, the generic `AbstractProblem` implementation and interfaces of objectives and constraints. The data type of an `AbstractProblem` is very problem specific and therefore not confined in any way. Thus, any custom class can be used to model the data, in combination with objectives and constraints that expect this type of data. However, the solution type of any `Problem` is required to extend `Solution`.
+
+![](http://www.jamesframework.org/images/wiki/uml/core/problems.svg)
+
+___[update from this point]___
 
 When using `ProblemWithData`, the data is separated from the objective and the constraints (if any). The objective is used to evaluate solutions, using the data, and two types of constraints can be specified:
 
@@ -51,7 +57,7 @@ method can be used to copy any solution type `T` that extends `Solution` and ret
 exact same type `T`, given that the general contract for the `copy()` method is followed in all subclasses of `Solution`. If a type mismatch occurs, an exception will be thrown that precisely
 indicates the cause of this mismatch.
 
-[[images/uml/core/problems.png]]
+### Search application
 
 The main search related components are displayed in the diagram below. It shows all public methods of the abstract `Search` class and the `LocalSearch` and `NeighbourhoodSearch` subclasses. These include general methods to start and stop the search, to attach search listeners or stop criteria, to get the best solution found so far and to access metadata such as the current runtime. A local search also has methods to set and access the current solution and its evaluation. If the current solution is not set before starting the search, a random initial solution will be generated by most local searches. A neighbourhood search adds methods to access metadata about the number of accepted and rejected moves, which have been generated by the neighbourhood(s) in an attempt to improve the current solution.
 
