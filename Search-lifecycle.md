@@ -7,14 +7,14 @@ A search has a specific status at every point in time: `IDLE`, `INITIALIZING`, `
 
 An idle search may be restarted several times, and its settings may be changed in between subsequent runs. However, when a search is no longer used, it should be disposed by calling `dispose()`. A disposed search will release all its resources and can never be restarted. It is important to always call `dispose()` after the last search run to ensure proper termination of the application, i.e. to prevent that searches are still holding on to vital resources (such as active thread pools).
 
-![](http://www.jamesframework.org/images/state-diagram.png)
+![](https://raw.githubusercontent.com/hdbeukel/james/gh-pages-v0.2/images/state-diagram.png)
 
 Search terminated by stop criterion
 ---
 
 The sequence diagram below shows how a search is started and subsequently terminated by a stop criterion while it is running.
 
-![](http://www.jamesframework.org/images/uml/search-lifecycle/search-lifecycle-with-stop-crit.png)
+![](https://raw.githubusercontent.com/hdbeukel/james/gh-pages-v0.2/images/uml/search-lifecycle/search-lifecycle-with-stop-crit.png)
 
 When the search is created it has status `IDLE` and creates its personal stop criterion checker, which holds a reference to the search. Any stop criteria added to the search are passed to this checker, after verifying compatibility.
 
@@ -52,7 +52,7 @@ The diagram below demonstrates this scenario. The stop criterion checker is agai
 
 When the search has stopped it informs the checker that it can stop checking. In this particular scenario, this call could have been omitted since the checker was inactive but in general, it may very well be actively checking stop criteria when the search terminates internally. In such case, it is important that the search does terminate the stop criterion checker.
 
-![](http://www.jamesframework.org/images/uml/search-lifecycle/search-lifecycle-natural-end.png)
+![](https://raw.githubusercontent.com/hdbeukel/james/gh-pages-v0.2/images/uml/search-lifecycle/search-lifecycle-natural-end.png)
 
 
 
