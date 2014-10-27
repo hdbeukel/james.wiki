@@ -5,7 +5,7 @@ State diagram
 
 A search has a specific status at every point in time: `IDLE`, `INITIALIZING`, `RUNNING`, `TERMINATING` or `DISPOSED`. When a search is created it has status `IDLE`. An idle search may be started by calling `start()` which will change the status to `INITIALIZING`. After initialization, the status goes to `RUNNING` until the search is requested to stop. Calling `stop()` sets the status to `TERMINATING` but the search is allowed to finish its current step so that it can gracefully terminate. Subsequently, the search run is complete and the status goes back to `IDLE`.
 
-An idle search may be restarted several times, and its settings may be changed in between subsequent runs. However, when a search is no longer used, it should be disposed by calling `dispose()`. A disposed search will release all its resources and can never be restarted. It is important to always call `dispose()` after the last search run to ensure proper termination of the application, i.e. to prevent that searches are still holding on to vital resources (such as active thread pools).
+An idle search may be restarted several times, and its settings may be changed between subsequent runs. However, when a search is no longer used, it should be disposed by calling `dispose()`. A disposed search will release all its resources and can never be restarted. It is important to always call `dispose()` after the last search run to ensure proper termination of the application, i.e. to prevent that searches are still holding on to vital resources (such as active thread pools).
 
 ![](https://raw.githubusercontent.com/hdbeukel/james/gh-pages-v0.2/images/state-diagram.png)
 
@@ -14,13 +14,11 @@ Search terminated by stop criterion
 
 The sequence diagram below shows how a search is started and subsequently terminated by a stop criterion while it is running.
 
-![](https://raw.githubusercontent.com/hdbeukel/james/gh-pages-v0.2/images/uml/search-lifecycle/search-lifecycle-with-stop-crit.png)
+When the search is created it has status `IDLE` and creates its personal stop criterion checker, which holds a reference to the search. Any stop criteria added to the search are passed to this checker, after verifying compatibility. The stop criterion checker will periodically check the stop criteria (by default every second). In addition, a manual check is requested after every search step. The latter ensures a fine granularity for searches that perform a large number of steps per time, while the former guarantees that any search will eventually be requested to stop even if it e.g. performs a single step only that never terminates internally.
 
-When the search is created it has status `IDLE` and creates its personal stop criterion checker, which holds a reference to the search. Any stop criteria added to the search are passed to this checker, after verifying compatibility.
+Calling `start()` starts a search run. First, the status goes to `INITIALIZING` and the search executes an internal procedure `searchStarted()` which takes care of initialization and may check some requirements, for example whether the search has been configured validly. This check may throw an exception. Subsequently, the search instructs the stop criterion checker to start checking in the background. For this purpose, the checker schedules a task for periodical execution in a separate thread.
 
-Calling `start()` starts a search run. First, the status goes to `INITIALIZING` and the search executes an internal procedure `searchStarted()` which takes care of initialization and may check some requirements, for example whether the search has been configured validly. This check may throw an exception. Subsequently, the search instructs the stop criterion checker to start checking in the background. For this purpose, the checker schedules a task for periodical execution, by default with a period of 1 second, in a separate thread. Then, the search status changes to `RUNNING` and a loop is initiated in which `searchStep()` is iteratively called until `continueSearch()` returns `false` because the search was requested to stop.
-
-Simultaneously, the stop criterion checker periodically checks whether one of the stop criteria is satisfied by calling `searchShouldStop(Search)` on each of the contained stop criteria. When some stop criterion is satisfied the checker asks the search to stop by calling `stop()`. This sets the search status to `TERMINATING` upon which `continueSearch()` will return `false` but lets the search continue until it has finished its current step. Upon requesting the search to stop, the checker also cancels further executions of the scheduled task dedicated to checking the stop criteria.
+Then, the search status changes to `RUNNING` and a loop is initiated in which `searchStep()` is iteratively called until `continueSearch()` returns `false` because the search was requested to stop. After every search step, the search calls `checkNow()` on the stop criterion checker to trigger a manual check. Simultaneously, the stop criterion checker itself periodically checks the stop criteria. When any stop criterion is satisfied the checker asks the search to stop by calling `stop()`. This sets the search status to `TERMINATING` upon which `continueSearch()` will return `false` but lets the search continue until it has finished its current step. Upon requesting the search to stop, the checker also cancels further executions of the scheduled task dedicated to checking the stop criteria.
 
 Before the next iteration of the search loop, the search detects that is was requested to stop so that the loop is terminated. Subsequently, `searchStopped()` is executed internally, which takes care of finalization. Finally, the search status goes back to `IDLE` and `start()` returns, as the search run is now complete.
 
@@ -41,6 +39,8 @@ Therefore, stop criteria relying on this metadata operate on a per-run basis.
 When a search is no longer used, it should be disposed by calling `dispose()` upon which the search releases all
 its resources. A disposed search can not be (re)started. Not disposing a search may prevent termination of the application.
 
+![](https://raw.githubusercontent.com/hdbeukel/james/gh-pages-v0.2/images/uml/search-lifecycle/search-lifecycle-with-stop-crit.png)
+
 Search coming to its natural end
 ---
 
@@ -48,7 +48,7 @@ It is possible that a search comes to its natural end instead of being requested
 
 In such case, the search calls `stop()` from within `searchStep()` which has exactly the same effect as if `stop()` were called by the stop criterion checker. The status first goes to `TERMINATING` and then `IDLE`, after finalization.
 
-The diagram below demonstrates this scenario. The stop criterion checker is again included in the diagram, but now it is never activated since no stop criteria have been assigned. Calling `startChecking()` simply does not have any effect, i.e. the task dedicated to checking the stop criteria is never scheduled.
+The diagram below demonstrates this scenario. The stop criterion checker is again included in the diagram, but now it is never activated since no stop criteria have been assigned. Calling `startChecking()` simply does not have any effect, i.e. the task dedicated to checking the stop criteria is never scheduled, nor has `checkNow()`.
 
 When the search has stopped it informs the checker that it can stop checking. In this particular scenario, this call could have been omitted since the checker was inactive but in general, it may very well be actively checking stop criteria when the search terminates internally. In such case, it is important that the search does terminate the stop criterion checker.
 
