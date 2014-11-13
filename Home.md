@@ -1,5 +1,3 @@
-___(Version 0.2: under construction)___
-
 Welcome to the James wiki!
 
 Developer documentation is posted here in addition to the user documentation found at www.jamesframework.org.

@@ -7,7 +7,7 @@ A search has a specific status at every point in time: `IDLE`, `INITIALIZING`, `
 
 An idle search may be restarted several times, and its settings may be changed between subsequent runs. However, when a search is no longer used, it should be disposed by calling `dispose()`. A disposed search will release all its resources and can never be restarted. It is important to always call `dispose()` after the last search run to ensure proper termination of the application, i.e. to prevent that searches are still holding on to vital resources (such as active thread pools).
 
-![](https://raw.githubusercontent.com/hdbeukel/james/gh-pages-v0.2/images/state-diagram.png)
+![](http://www.jamesframework.org/images/state-diagram.png)
 
 Search terminated by stop criterion
 ---
@@ -39,7 +39,7 @@ Therefore, stop criteria relying on this metadata operate on a per-run basis.
 When a search is no longer used, it should be disposed by calling `dispose()` upon which the search releases all
 its resources. A disposed search can not be (re)started. Not disposing a search may prevent termination of the application.
 
-![](https://raw.githubusercontent.com/hdbeukel/james/gh-pages-v0.2/images/uml/search-lifecycle/search-lifecycle-with-stop-crit.png)
+![](http://www.jamesframework.org/images/uml/search-lifecycle/search-lifecycle-with-stop-crit.png)
 
 Search coming to its natural end
 ---
@@ -52,7 +52,7 @@ The diagram below demonstrates this scenario. The stop criterion checker is agai
 
 When the search has stopped it informs the checker that it can stop checking. In this particular scenario, this call could have been omitted since the checker was inactive but in general, it may very well be actively checking stop criteria when the search terminates internally. In such case, it is important that the search does terminate the stop criterion checker.
 
-![](https://raw.githubusercontent.com/hdbeukel/james/gh-pages-v0.2/images/uml/search-lifecycle/search-lifecycle-natural-end.png)
+![](http://www.jamesframework.org/images/uml/search-lifecycle/search-lifecycle-natural-end.png)
 
 
 
