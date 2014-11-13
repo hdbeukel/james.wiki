@@ -13,7 +13,7 @@ _[(Back to top)](#)_
 
 The diagram below presents an overview of the key components of the James framework and their interactions.
 
-![][overview]
+![][overview]<br />
 _[(click to enlarge image)][overview]_
 
 [overview]: http://www.jamesframework.org/images/uml/core/overview.png
@@ -37,7 +37,7 @@ The core module consists of two major packages that contain components related t
 
 The key components of the problems package are shown in the diagram below: the top-level `Problem` interface, the generic `AbstractProblem` implementation and interfaces of objectives and constraints as well as the produced evaluations and validations. The data type of an `AbstractProblem` is very problem specific and therefore not confined in any way. A custom class can be used to model the data in combination with objectives and constraints that require this type of data. The solution type of a `Problem` is required to extend the abstract `Solution` class.
 
-![][problems]
+![][problems]<br />
 _[(click to enlarge image)][problems]_
 
 [problems]: http://www.jamesframework.org/images/uml/core/problems.png
@@ -69,7 +69,7 @@ If a type mismatch occurs, a detailed exception is thrown that precisely indicat
 
 The main search related components are displayed in the diagram below. It shows all public methods of the top-level `Search` class and the more specific `LocalSearch` and `NeighbourhoodSearch` subclasses. These include general methods to start and stop the search, to attach search listeners or stop criteria, to get the best solution found so far and to access metadata such as the current runtime.
 
-![][search]
+![][search]<br />
 _[(click to enlarge image)][search]_
 
 [search]: http://www.jamesframework.org/images/uml/core/search.png
@@ -88,7 +88,7 @@ A search has a specific status at every point in time, as defined by the `Search
 
 A neighbourhood search uses one or more neighbourhoods to generate moves that are applied to the current solution in an attempt to improve it. Such neighbourhoods are defined by the `Neighbourhood` interface. They are capable of generating a random move or a set of all possible moves that modify a given solution into a similar, neighbouring solution. A `Move` can be applied to a solution to transform it into the corresponding neighbour and can also be undone to go back to the current solution.
 
-![][neigh]
+![][neigh]<br />
 _[(click to enlarge image)][neigh]_
 
 [neigh]: http://www.jamesframework.org/images/uml/core/neigh.png
@@ -100,7 +100,7 @@ _[(Back to top)](#)_
 
 The UML diagram below shows some more details of the search components. In addition to the public methods introduced before, some protected methods of `Search`, `LocalSearch` and `NeighbourhoodSearch` are also shown here. These can be called from within the implementation of a specific search, for example to evaluate or validate considered moves and to update the current or best solution.
 
-![][search-detailed]
+![][search-detailed]<br />
 _[(click to enlarge image)][search-detailed]_
 
 [search-detailed]: http://www.jamesframework.org/images/uml/core/search-detailed.png
@@ -130,7 +130,7 @@ The core module of James contains specific components for subset selection. Thes
 
 To use the provided components it is required that every item in the data set is identified using a unique integer ID. Any subset selection problem is then translated into selection of a subset of these IDs. The data set provides the link between IDs and (properties of) the corresponding items, which are for example used by the objective and constraints to evaluate and validate a selected subset.
 
-![][problems-detailed]
+![][problems-detailed]<br />
 _[(click to enlarge image)][problems-detailed]_
 
 [problems-detailed]: http://www.jamesframework.org/images/uml/core/problems-detailed.png
@@ -147,7 +147,7 @@ The objective and constraints of a subset selection problem should have solution
 
 The core module contains several subset neighbourhoods that generate moves to modify the set of selected IDs by adding, deleting or swapping some IDs. These neighbourhoods can be used for any subset selection problem.
 
-![][neigh-detailed]
+![][neigh-detailed]<br />
 _[(click to enlarge image)][neigh-detailed]_
 
 [neigh-detailed]: http://www.jamesframework.org/images/uml/core/neigh-detailed.png
@@ -163,7 +163,7 @@ A **SingleAdditionNeighbourhood** and **SingleDeletionNeighbourhood** are also p
 
 Several advanced, larger neighbourhoods are also provided which perform multiple swaps, additions or deletions in a single move. These larger neighbourhoods might aid in escaping from local optima, but also have a clear disadvantage: they significantly increase the computational cost of finding the best move, if applicable, and may decrease the probability of obtaining a good neighbour when sampling a random move.
 
-![][neigh-adv-detailed]
+![][neigh-adv-detailed]<br />
 _[(click to enlarge image)][neigh-adv-detailed]_
 
 [neigh-adv-detailed]: http://www.jamesframework.org/images/uml/core/neigh-adv-detailed.png
@@ -190,7 +190,7 @@ _[(Back to top)](#)_
 
 A wide range of generic optimization algorithms are provided in the James framework, among which many neighbourhood searches. For a description of all available algorithms, we refer to the [James website](http://www.jamesframework.org/docs/#algorithms).
 
-![][algo-detailed]
+![][algo-detailed]<br />
 _[(click to enlarge image)][algo-detailed]_
 
 [algo-detailed]: http://www.jamesframework.org/images/uml/core/algo-detailed.png
