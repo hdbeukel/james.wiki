@@ -15,11 +15,10 @@ Release submodule version x.y.z (extensions/examples)
 - push submodule to GitHub (Travis: auto snapshot deploy + API update)
 - upgrade to latest submodule snapshot in main project
 - gh-pages: update Jekyll config file with new submodule snapshot version number
-- gh-pages-next-release: update Jekyll config file with new submodule stable version number
-- gh-pages-next-release: update RSS to broadcast new release
 - once synced to Maven Central Repository (from sonatype):
-   - deploy website for new release
-   - deploy wiki for new release
+   - update Jekyll config file with new submodule stable version number
+   - update RSS to broadcast new release
+   - update wiki and/or website if necessary
 
 Release module-wide version x.y
 ---
