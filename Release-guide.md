@@ -20,6 +20,7 @@ Release submodule version x.y.z (extensions/examples)
    - update Jekyll config file with new submodule stable version number
    - update RSS to broadcast new release
    - update wiki and/or website if necessary
+   - announce new version on user forum
 
 Release module-wide version x.y
 ---
@@ -46,3 +47,4 @@ Release module-wide version x.y
 - once synced to Maven Central Repository (from sonatype):
    - deploy website for new release
    - deploy wiki for new release
+   - announce new version(s) on user forum
