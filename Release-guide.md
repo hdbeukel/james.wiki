@@ -10,6 +10,7 @@ Release submodule version x.y.z (extensions/examples)
 - push submodule to GitHub [skip ci]
 - deploy submodule with release profile
 - create GitHub release x.y.z in submodule
+- pull git tag of release locally
 - extensions only: put new version API on website (gh-pages)
 - move to next snapshot version
 - push submodule to GitHub (Travis: auto snapshot deploy + API update)
@@ -32,6 +33,7 @@ Release module-wide version x.y
 - push main project to GitHub [skip ci]
 - deploy main project with release profile
 - create GitHub release x.y in submodules and main project
+- pull git tags of release locally in submodules and main project
 - core + extensions: put new version API on website (gh-pages)
 - move to next snapshot version in submodules (also update parent reference where applicable)
 - push submodules to GitHub [skip ci]
