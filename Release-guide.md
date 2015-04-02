@@ -12,7 +12,7 @@ Release submodule version x.y.z (extensions/examples)
 - create GitHub release x.y.z in submodule
 - pull git tag of release locally
 - extensions only: put new version API on website (gh-pages)
-- move to next snapshot (POM + new header in CHANGES) - update parent reference if applicable
+- move to next snapshot (POM + new header in CHANGES) - update parent reference and dependencies on other modules if applicable
 - push submodule to GitHub (Travis: auto snapshot deploy + API update)
 - upgrade to latest submodule snapshot in main project
 - gh-pages: update Jekyll config file with new submodule snapshot version number
