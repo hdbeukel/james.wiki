@@ -11,20 +11,20 @@ Overview
 
 _[(Back to top)](#)_
 
-The diagram below presents an overview of the key components of the James framework and their interactions.
+The diagram below presents an overview of the key components of the JAMES framework and their interactions.
 
 ![][overview]<br />
 _[(click to enlarge image)][overview]_
 
 [overview]: http://www.jamesframework.org/images/uml/core/overview.png
 
-A `Search` is responsible for solving a given `Problem` with a specific solution type. The search attempts to construct a good solution of this type, where the problem is responsible for evaluating and validating solutions and for generating random solutions (if possible). The problem also indicates whether evaluations are to be maximized or minimized. There is a clear separation between problem specification (left side of the diagram) and search implementation components (right side). In general, the search _only talks_ to the `Problem` interface and the precise problem specification is hidden behind this interface.
+A `Search` is responsible for solving a given `Problem` with a specific solution type. The search attempts to construct a good solution of this type, where the problem is responsible for evaluating and validating solutions and for generating random solutions. The problem also indicates whether evaluations are to be maximized or minimized. There is a clear separation between problem specification (left side of the diagram) and search implementation components (right side). In general, the search _only communicates_ with the `Problem` interface and the actual problem implementation is hidden behind it.
 
-A generic `AbstractProblem` is provided which separates data from the objective and constraints (if any). It is parameterized on both the solution and data type. Any custom data type can be used for a specific problem, in combination with an objective and possibly some constraints that evaluate and validate solutions given this data.
+A `GenericProblem` is provided which separates data from the objective, constraints (if any) and random solution generation. It introduces an additional parameter representing the data type. Any custom data type can be used for a specific problem, in combination with an objective and possibly some constraints that evaluate and validate solutions given this data.
 
-A `LocalSearch` is a specific type of search that starts with some initial solution which is then modified in an attempt to improve it. By default, the initial solution is randomly generated. One possible way to modify the current solution is to repeatedly transform it into a similar, neighbouring solution. Such `NeighbourhoodSearch` uses one or more generic neighbourhoods that generate moves to be applied to the current solution, where any neighbourhood that is compatible with the solution type of the problem can be plugged in. Many metaheuristics such as random descent, steepest descent, tabu search, variable neighbourhood search, etc. belong to this class of neighbourhood searches. Of course, the chosen neighbourhood(s) strongly determine(s) the search behaviour.
+A `LocalSearch` is a specific type of search that starts with some initial solution which is then modified in an attempt to improve it. By default, the initial solution is randomly generated. One very common way to modify the current solution is to repeatedly transform it into a similar, neighbouring solution. Such `NeighbourhoodSearch` uses one or more generic neighbourhoods that generate moves to be applied to the current solution. Any neighbourhood that is compatible with the solution type of the problem can be plugged in. Many metaheuristics such as random descent, steepest descent, tabu search, variable neighbourhood search and parallel tempering belong to this class of neighbourhood searches. Of course, the chosen neighbourhood(s) strongly determine(s) the search behaviour.
 
-A search can have one or more stop criteria that request the search to terminate when a certain condition is met (such as a maximum runtime, maximum number of steps, etc.) if the search did not come to its natural end before that time. Many neighbourhood searches never terminate internally, so that they fully rely on stop criteria for termination. Finally, a search may have several listeners which are informed when certain events occur, e.g. when the search is started and stopped, or whenever a new best solution has been found. These can for example be used to track the progress of a search.
+A search can have one or more stop criteria that request the search to terminate when a certain condition is met (such as a maximum runtime, maximum number of steps, maximum time without finding an improvement, etc.) if the search did not come to its natural end before that time. Many neighbourhood searches never terminate internally, so that they fully rely on stop criteria for termination. Finally, a search may have several listeners which are informed when certain events occur, e.g. when the search is started and stopped, or when a new best solution has been found. These can for example be used to track the progress of a search.
 
 Problems, searches and neighbourhoods
 -------------------------------------
@@ -35,16 +35,16 @@ The core module consists of two major packages that contain components related t
 
 ### Problem specification
 
-The key components of the problems package are shown in the diagram below: the top-level `Problem` interface, the generic `AbstractProblem` implementation and interfaces of objectives and constraints as well as the produced evaluations and validations. The data type of an `AbstractProblem` is very problem specific and therefore not confined in any way. A custom class can be used to model the data in combination with objectives and constraints that require this type of data. The solution type of a `Problem` is required to extend the abstract `Solution` class.
+The key components of the problems package are shown in the diagram below: the top-level `Problem` interface, the `GenericProblem` implementation and interfaces of objectives/constraints, together with the produced evaluations/validations, and of a random solution generator. The data type of a `GenericProblem` is very problem specific and therefore not confined in any way. A custom class can be used to model the data in combination with objectives and constraints that require this type of data. The solution type of a `Problem` is required to extend the abstract `Solution` class.
 
 ![][problems]<br />
 _[(click to enlarge image)][problems]_
 
 [problems]: http://www.jamesframework.org/images/uml/core/problems.png
 
-An `AbstractProblem` separates the data from the objective and constraints (if any). The objective and constraints are responsible for evaluation and validation of solutions, respectively.
+In a `GenericProblem`, the objective and constraints are responsible for evaluation and validation of solutions, respectively.
 
-When evaluating a given solution, the objective returns an `Evaluation` which can be converted into a double value that reflects the quality of the solution. The evaluation object may also contain custom metadata used for efficient delta evaluation: when a neighbour of the current solution needs to be evaluated in a neighbourhood search, it is often possible to effeciently obtain the new evaluation based on the current solution, its evaluation (including metadata if required) and the changes that will be made when applying the respective move.
+When evaluating a given solution, the objective returns an `Evaluation`, which can be converted into a double value that reflects the quality of the solution. The evaluation object may also contain custom metadata used for efficient delta evaluation: when a neighbour of the current solution needs to be evaluated in a neighbourhood search, it is often possible to effeciently obtain the new evaluation based on the current solution, its evaluation (including metadata if required) and the changes that will be made when applying the respective move.
 
 Similarly, a constraint produces a `Validation` when checking a given solution or applied move, which has a method `passed()` that indicates whether the solution/move passed validation. Two types of constraints can be specified:
 
@@ -124,7 +124,7 @@ Subset selection
 
 _[(Back to top)](#)_
 
-The core module of James contains specific components for subset selection. These are introduced here. Similar components for other types of problems can easily be added.
+The core module of JAMES contains specific components for subset selection. These are introduced here. Similar components for other types of problems can easily be added.
 
 ### Subset selection problems
 
@@ -135,11 +135,11 @@ _[(click to enlarge image)][problems-detailed]_
 
 [problems-detailed]: http://www.jamesframework.org/images/uml/core/problems-detailed.png
 
-A predefined `SubsetProblem` is provided, which is an extension of the general `AbstractProblem`. Specific subset selection problems can be defined by plugging in data, an objective and possibly some constraints in a `SubsetProblem` instance, and specifying the minimum and maximum (or fixed) subset size.
+A predefined `SubsetProblem` is provided, which is an extension of the general `GenericProblem`. This predefined class has a built-in default random subset solution generator. Specific subset selection problems can be defined by plugging in data, an objective and possibly some constraints in a `SubsetProblem` instance, and specifying the minimum and maximum (or fixed) subset size if applicable.
 
 The solution type of a subset problem is fixed to the predefined type `SubsetSolution`. Such subset solution models the set of currently selected and unselected IDs. A subset problem is able to generate random or empty subset solutions and can evaluate and validate any given subset solution, relying on the objective, constraints and underlying data.
 
-A subset problem has data type `IntegerIdentifiedData`. A custom data class, e.g. `MyData`, should be provided by implementing this interface which contains a single method `getIDs()` that returns the set of all IDs. The problem needs to know these IDs, e.g. to generate a random selection. In addition to this required method `getIDs()` the data can contain other custom methods used to access (properties of) selected items based on their IDs.
+A subset problem has data type `IntegerIdentifiedData`. The data class corresponding to any selection problem, e.g. `MyData`, should be provided by implementing this interface. It contains a single method `getIDs()` that returns the set of all assigned IDs. The problem needs to know these IDs, e.g. to generate a random subset. In addition to this required method `getIDs()` the data may contain any other custom methods used to access (properties of) selected items based on their IDs.
 
 The objective and constraints of a subset selection problem should have solution type `SubsetSolution` and data type `MyData`. Given a subset solution, the currently selected IDs can be retrieved and the data can be accessed to evaluate or validate the solution. As the data type is set to `MyData` all custom methods are also available when implementing the objective and constraints.
 
@@ -158,7 +158,7 @@ The basic neighbourhoods always add and/or remove a single ID only. The two most
  1. The **SingleSwapNeighbourhood** which generates moves that remove an ID from the set of selected IDs and replace it with an other ID which is currently not selected. This operation is referred to as a swap. With this neighbourhood subset solutions will always remain of the same size.
 
  2. The **SinglePerturbationNeighbourhood** which adds and/or deletes an ID to/from the selection. This neighbourhood contains the single swap neighbourhood but is also suited for variable size subset selection. A minimum and maximum subset size should be specified and the neighbourhood will never generate moves that violate these bounds. If the subset size is fixed, i.e. if the minimum and maximum size are equal, it is advised to use the single swap neighbourhood instead, which has been optimized for this case.
- 
+
 A **SingleAdditionNeighbourhood** and **SingleDeletionNeighbourhood** are also provided, which generate moves that add or remove a single ID to/from the selection, respectively. These are *unidirectional* neighbourhoods: the size of the selection always increases or always decreases, respectively. Such neighbourhoods can for example be useful to perform greedy searches (e.g. in combination with a steepest descent search).
 
 Several advanced, larger neighbourhoods are also provided which perform multiple swaps, additions or deletions in a single move. These larger neighbourhoods might aid in escaping from local optima, but also have a clear disadvantage: they significantly increase the computational cost of finding the best move, if applicable, and may decrease the probability of obtaining a good neighbour when sampling a random move.
@@ -176,7 +176,7 @@ Two advanced subset neighbourhoods are suited for fixed size subset selection:
  2. The **DisjointMultiSwapNeighbourhood** which is similar to the multi swap neighbourhood, with one important
     difference: it generates moves that always perform a _fixed_ number of k swaps, so that neighbourhoods
     of different sizes are _disjoint_.
-    
+
 Similarly, four *unidirectional* neighbourhoods are provided which generate moves that perform a fixed or variable number of additions (**[Disjoint]MultiAdditionNeighbourhood**) or deletions (**[Disjoint]MultiDeletionNeighbourhood**). These may for example serve as shaking neighbourhoods in a variable neighbourhood search.
 
 Note that for these larger neighbourhoods the number of possible moves quickly increases in case of a larger data set  and/or selected subset size. For example, when sampling 30 items out of 100 candidates the number of possible single swaps is 2100 (= 30*(100-30)) while there are already more than [a million possibilities](http://www.wolframalpha.com/input/?i=binom%2830%2C2%29*binom%28100-30%2C2%29) when considering all combinations of 2 swaps. Therefore, these advanced neighbourhoods should be used with care for larger problems, especially in combination with searches that generate all moves in every step (such as steepest descent and tabu search).
@@ -188,18 +188,9 @@ Algorithms
 
 _[(Back to top)](#)_
 
-A wide range of generic optimization algorithms are provided in the James framework, among which many neighbourhood searches. For a description of all available algorithms, we refer to the [James website](http://www.jamesframework.org/docs/#algorithms).
+A wide range of generic optimization algorithms are provided in the JAMES framework, among which many neighbourhood searches. For a description of all available algorithms, we refer to the [James website](http://www.jamesframework.org/docs/#algorithms).
 
 ![][algo-detailed]<br />
 _[(click to enlarge image)][algo-detailed]_
 
 [algo-detailed]: http://www.jamesframework.org/images/uml/core/algo-detailed.png
-
-
-
-
-
-
-
-
-
