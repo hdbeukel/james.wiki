@@ -16,7 +16,7 @@ The diagram below presents an overview of the key components of the JAMES framew
 ![][overview]<br />
 _[(click to enlarge image)][overview]_
 
-[overview]: http://www.jamesframework.org/images/uml/core/overview.png
+[overview]: http://www.jamesframework.org/images/uml/core/overview.pdf
 
 A `Search` is responsible for solving a given `Problem` with a specific solution type. The search attempts to construct a good solution of this type, where the problem is responsible for evaluating and validating solutions and for generating random solutions. The problem also indicates whether evaluations are to be maximized or minimized. There is a clear separation between problem specification (left side of the diagram) and search implementation components (right side). In general, the search _only communicates_ with the `Problem` interface and the actual problem implementation is hidden behind it.
 
