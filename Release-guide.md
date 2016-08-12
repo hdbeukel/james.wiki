@@ -26,7 +26,7 @@ Release module-wide version x.y
 ---
 
 - remove SNAPSHOT suffix from versions in submodules (POM) - update parent references if applicable
-- only stable dependencies (POM)
+- update versions of across module dependencies + only stable dependencies (POM)
 - update CHANGES files in submodules (set release dates!)
 - push submodules to GitHub [skip ci]
 - upgrade to latest submodule versions in main project
